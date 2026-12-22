@@ -2,9 +2,15 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 from database import init_db
+from routes.location_routes import location_bp
 
 app = Flask(__name__)
 CORS(app)
+
+app.register_blueprint(
+    location_bp,
+    url_prefix="/api/locations"
+)
 
 # Initialise database
 init_db()
