@@ -10,6 +10,18 @@ Initial Planning and Requirement Analysis
 - [x] User roles identified
 - [x] Laptop specifications checked
 - [x] Development responsibilities divided
+### Completed – 22 December 2026
+- [x] Create initial SQLite database tables.
+- [x] Integrate SQLite with Flask backend.
+- [x] Implement Location Management API.
+- [x] Test location insertion and retrieval.
+- [x] Download Kerala road network dataset.
+- [x] Inspect road dataset attributes and records.
+- [x] Identify Kottayam district boundary.
+- [x] Verify geographical coordinate systems.
+
+
+
 
 ## In Progress
 - [ ] Finalise functional requirements
@@ -32,6 +44,9 @@ Initial Planning and Requirement Analysis
 - [ ] Develop recommendation module
 - [ ] Develop dashboard and map
 - [ ] Integrate and test all modules
+- [ ] Extract roads within Kottayam district.
+- [ ] Collect additional road infrastructure datasets.
+- [ ] Prepare the structured road dataset for analysis.
 
 ## Responsibility
 Frontend: Claude
