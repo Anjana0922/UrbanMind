@@ -13,3 +13,6 @@ frontend/dist/
 
 # UrbanMind database
 backend/urbanmind.db
+
+
+datasets/raw/
