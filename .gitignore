@@ -10,3 +10,6 @@ frontend/dist/
 
 # Editor
 .vscode/
+
+# UrbanMind database
+backend/urbanmind.db
