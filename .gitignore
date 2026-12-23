@@ -16,3 +16,7 @@ backend/urbanmind.db
 
 
 datasets/raw/
+
+# Local datasets and generated data
+datasets/
+

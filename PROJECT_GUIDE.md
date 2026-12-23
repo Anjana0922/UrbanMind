@@ -1,80 +1,49 @@
+## 9. Current Implementation Status
 
-# UrbanMind Project Guide
+### Backend and Database
+- Python virtual environment configured.
+- Flask backend initialized and tested.
+- SQLite database created.
+- Initial tables created: users, locations, infrastructure_assets, incidents and repairs.
+- Location Management API implemented and tested.
+- Backend health-check endpoint working.
 
-## 1. Project Title
-UrbanMind: An Intelligent Infrastructure Memory and Failure Prediction System
+### Dataset Collection and Processing
+- Kerala road network dataset collected.
+- 1,591 road records extracted for Kottayam district.
+- Road categories and ownership analysed.
+- 122 Kottayam drainage features collected from OpenStreetMap.
+- KWA Project Division Kottayam Internal Audit Report analysed.
+- Eight infrastructure audit observations extracted and structured.
+- Original source information retained for audit observations.
 
-## 2. Project Overview
-UrbanMind is a web-based infrastructure monitoring and failure prediction system. It collects infrastructure incident information from public reports, maintenance records, uploaded documents and photographs.
+### Knowledge Graph
+- Initial KWA Knowledge Graph implemented using NetworkX.
+- Location-based graph search implemented and tested.
+- Road and drainage records integrated into the graph.
+- Current integrated graph contains:
+  - 1,744 nodes
+  - 1,753 relationships
+  - 1,591 road records
+  - 122 drainage features
+  - 8 KWA audit observations
 
-Natural Language Processing extracts useful information from documents. A Knowledge Graph connects infrastructure assets, locations, incidents and repairs. Machine Learning analyses historical information to estimate future infrastructure failure risks.
+### Frontend
+- React + Vite project initialized.
+- Basic application interface and dashboard are yet to be developed.
 
-The system provides incident history, risk predictions and maintenance recommendations through a dashboard.
+## 10. Current Project Data and Limitations
 
-## 3. Main Problem
-Infrastructure information is often scattered across complaints, reports and maintenance records. This makes it difficult to identify repeated failures, understand previous repairs and plan preventive maintenance.
+- Initial geographical study area: Kottayam district, Kerala, India.
+- Infrastructure categories: Roads, Water Pipelines and Drainage.
+- Road and drainage datasets currently represent infrastructure inventory, not confirmed failure records.
+- KWA audit observations mainly describe incomplete construction, project delays and testing or commissioning issues. They must not be treated as confirmed pipeline leakage incidents.
+- Additional genuine incident and maintenance records are required for reliable failure prediction.
+- Synthetic data, if used, must be clearly labelled and kept distinguishable from real observations.
+- Current Knowledge Graph is an initial implementation and will be expanded as more verified data becomes available.
 
-## 4. User Roles
-1. Public User – Reports infrastructure problems and uploads photographs.
-2. Data Entry Officer – Enters infrastructure details, reviews reports and manages incident records.
-3. Engineer / Maintenance Authority – Analyses incidents, failure risks and maintenance recommendations.
-4. Administrator – Manages users and application settings.
+## 11. Important Development Rules
 
-## 5. Main Modules
-1. User Authentication and Role Management
-2. Infrastructure Asset Management
-3. Public Incident Reporting
-4. Document and Photograph Upload
-5. NLP-Based Information Extraction
-6. Incident Verification and Structured Storage
-7. Knowledge Graph Construction
-8. Historical Incident Analysis
-9. ML-Based Failure Risk Prediction
-10. Maintenance Recommendation System
-11. Dashboard and Map Visualisation
-
-## 6. Proposed Technology Stack
-Frontend: React + Vite
-Backend: Python Flask
-Database: SQLite initially
-NLP: Python and lightweight NLP libraries
-Knowledge Graph: NetworkX
-Machine Learning: Scikit-learn
-Data Processing: Pandas
-Maps: Leaflet + OpenStreetMap
-Model Training: Local or Google Colab depending on available resources
-
-## 7. Development Constraints
-- Development laptop has 4 GB DDR3 RAM.
-- Processor: Intel Celeron 2957U @ 1.40 GHz.
-- Operating System: Windows 10.
-- Storage: SSD.
-- Prefer lightweight tools and libraries.
-- Avoid unnecessary background services.
-- Use Google Colab if local ML training becomes difficult.
-
-## 8. Development Responsibilities
-ChatGPT:
-- Backend development
-- Database design
-- NLP module
-- Knowledge Graph
-- ML model development
-- Backend testing and integration guidance
-
-Claude:
-- Frontend design
-- React components
-- CSS and responsive layouts
-- Frontend interactions
-
-Both:
-- Debugging
-- Integration
-- Testing
-- Documentation review
-
-## 9. Important Development Rules
 - Maintain one common project structure.
 - Do not modify the same files simultaneously.
 - Discuss API changes before frontend/backend integration.
@@ -83,8 +52,12 @@ Both:
 - Keep the project lightweight.
 - Do not claim ML performance without proper testing.
 - Clearly identify simulated or sample data.
+- Preserve original dataset identifiers and source information.
+- Record dataset sources, licences and processing steps.
+- Do not treat infrastructure inventory records as failure incidents.
 
-## 10. Academic Requirements
+## 12. Academic Requirements
+
 - Maintain genuine Scrum book entries.
 - Record actual work and guide meetings.
 - Aim for at least 20 meaningful Git commits before each evaluation.
