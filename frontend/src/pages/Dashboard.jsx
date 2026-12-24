@@ -48,7 +48,7 @@ export default function Dashboard() {
         <ul className="records">
           {rows.map((row) => (
             <li key={row.key} className={row.key}>
-              <h2>{row.name}</h2>
+              <h2><a href={`#${row.key}`}>{row.name} →</a></h2>
               <p className="count">
                 <strong>{format(row.value)}</strong> {row.unit}
               </p>

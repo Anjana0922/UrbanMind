@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import BackendStatus from './components/BackendStatus'
 import Dashboard from './pages/Dashboard'
+import Records from './pages/Records'
+import { recordPages } from './pages/recordPages'
 import './App.css'
 
 const PAGES = [
   { id: 'dashboard', label: 'Dashboard' },
-  { id: 'observations', label: 'KWA observations' },
+  { id: 'roads', label: 'Roads' },
+  { id: 'water', label: 'Water pipelines' },
+  { id: 'drainage', label: 'Drainage' },
   { id: 'locations', label: 'Locations' },
   { id: 'map', label: 'Map' },
 ]
@@ -43,6 +47,8 @@ export default function App() {
       <main>
         {page === 'dashboard' ? (
           <Dashboard />
+        ) : recordPages[page] ? (
+          <Records key={page} {...recordPages[page]} />
         ) : (
           <>
             <h1>{current.label}</h1>

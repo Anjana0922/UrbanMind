@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 import { getJson } from './client'
 
-export function useApi(path) {
+// source is an API path, or a loader function declared outside a component
+export function useApi(source) {
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState({ loading: true, data: null, error: '' })
 
   useEffect(() => {
     const controller = new AbortController()
-    getJson(path, controller.signal)
+    const request = typeof source === 'function'
+      ? source(controller.signal)
+      : getJson(source, controller.signal)
+
+    request
       .then((data) => setState({ loading: false, data, error: '' }))
       .catch((error) => {
         if (error.name !== 'AbortError') {
@@ -15,7 +20,7 @@ export function useApi(path) {
         }
       })
     return () => controller.abort()
-  }, [path, attempt])
+  }, [source, attempt])
 
   function reload() {
     setState({ loading: true, data: null, error: '' })

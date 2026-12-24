@@ -41,3 +41,17 @@ main { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
 @media (max-width: 560px) {
   .records li { grid-template-columns: 1fr; }
 }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.toolbar label { display: grid; gap: 4px; font-size: 0.9rem; }
+.toolbar input, .toolbar select { font: inherit; padding: 6px 8px; min-width: 220px; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+
+/* The whole dashboard row is clickable */
+.records li { position: relative; }
+.records h2 a { text-decoration: none; }
+.records h2 a::after { content: ''; position: absolute; inset: 0; }
+.records li:hover { background: var(--bg); }
