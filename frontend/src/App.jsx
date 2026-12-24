@@ -3,6 +3,7 @@ import BackendStatus from './components/BackendStatus'
 import Dashboard from './pages/Dashboard'
 import Records from './pages/Records'
 import { recordPages } from './pages/recordPages'
+import MapView from './pages/MapView'
 import './App.css'
 
 const PAGES = [
@@ -47,6 +48,8 @@ export default function App() {
       <main>
         {page === 'dashboard' ? (
           <Dashboard />
+        ) : page === 'map' ? (
+          <MapView />
         ) : recordPages[page] ? (
           <Records key={page} {...recordPages[page]} />
         ) : (
