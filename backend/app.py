@@ -1,20 +1,46 @@
 
 from flask import Flask, jsonify
 from flask_cors import CORS
-from database import init_db
+import sqlite3
+
+from database import init_db, get_db_connection
 from routes.location_routes import location_bp
+from routes.dashboard_routes import dashboard_bp
+from routes.road_routes import road_bp
+from routes.drainage_routes import drainage_bp
+from routes.kwa_routes import kwa_bp
 
 app = Flask(__name__)
 CORS(app)
 
+# Initialise database
+init_db()
+
+# Register blueprints
 app.register_blueprint(
     location_bp,
     url_prefix="/api/locations"
 )
 
-# Initialise database
-init_db()
+app.register_blueprint(
+    dashboard_bp,
+    url_prefix="/api/dashboard"
+)
 
+app.register_blueprint(
+    road_bp,
+    url_prefix="/api/infrastructure/roads"
+)
+
+app.register_blueprint(
+    drainage_bp,
+    url_prefix="/api/infrastructure/drainage"
+)
+
+app.register_blueprint(
+    kwa_bp,
+    url_prefix="/api/observations/kwa"
+)
 
 @app.route("/", methods=["GET"])
 def home():
@@ -25,10 +51,23 @@ def home():
 
 @app.route("/api/health", methods=["GET"])
 def health_check():
-    return jsonify({
-        "status": "success",
-        "message": "Backend and database are working correctly."
-    })
+    try:
+        connection = get_db_connection()
+        connection.execute("SELECT 1")
+        connection.close()
+
+        return jsonify({
+            "status": "success",
+            "backend": "working",
+            "database": "connected"
+        }), 200
+
+    except sqlite3.Error:
+        return jsonify({
+            "status": "error",
+            "backend": "working",
+            "database": "unavailable"
+        }), 503
 
 
 if __name__ == "__main__":
