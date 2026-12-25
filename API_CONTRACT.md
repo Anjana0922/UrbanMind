@@ -1,3 +1,5 @@
+
+
 # UrbanMind API Contract
 
 ## 1. Purpose
@@ -16,7 +18,7 @@ Both frontend and backend development must follow this contract during implement
 - Database: SQLite
 - Study area: Kottayam district, Kerala
 
-## 3. Existing Backend Endpoints
+## 3. Implemented Backend Endpoints
 
 The following endpoints have been implemented.
 
@@ -25,17 +27,7 @@ The following endpoints have been implemented.
 - Method: `GET`
 - Endpoint: `/api/health`
 - Purpose: Check backend and database availability.
-- Status: Implemented. Verify the exact response against the running application.
-
-Expected successful response:
-
-```json
-{
-  "status": "success",
-  "backend": "working",
-  "database": "connected"
-}
-```
+- Status: Implemented and tested.
 
 ### 3.2 Location Management
 
@@ -45,7 +37,7 @@ Expected successful response:
 - Endpoint: `/api/locations/`
 - Status: Implemented and tested.
 
-Request:
+**Request:**
 
 ```json
 {
@@ -79,33 +71,13 @@ Successful response (HTTP 201):
 }
 ```
 
-Invalid coordinate response (HTTP 400):
-
-```json
-{
-  "error": "Latitude must be between -90 and 90"
-}
-```
-
 #### Get All Locations
 
 - Method: `GET`
 - Endpoint: `/api/locations/`
 - Status: Implemented and tested.
 
-Example response:
-
-```json
-[
-  {
-    "id": 1,
-    "area_name": "Vaikom",
-    "address": "Main Road, Vaikom",
-    "latitude": 9.75,
-    "longitude": 76.4
-  }
-]
-```
+Returns all available locations.
 
 An empty database returns an empty array.
 
@@ -115,25 +87,9 @@ An empty database returns an empty array.
 - Endpoint: `/api/locations/<location_id>`
 - Status: Implemented.
 
-Successful response:
+Returns the details of a specific location.
 
-```json
-{
-  "id": 1,
-  "area_name": "Vaikom",
-  "address": "Main Road, Vaikom",
-  "latitude": 9.75,
-  "longitude": 76.4
-}
-```
-
-If the location does not exist, HTTP 404:
-
-```json
-{
-  "error": "Location not found"
-}
-```
+If the location does not exist, HTTP 404 is returned.
 
 #### Delete Location
 
@@ -151,184 +107,104 @@ Response (HTTP 403):
 
 Deletion will be enabled only after authentication and appropriate role-based access control are implemented.
 
-## 4. Planned API Modules
-
-The following endpoints are proposed. They are not yet implemented.
-
-### 4.1 Dashboard Summary
+### 3.3 Dashboard Summary
 
 - Method: `GET`
 - Endpoint: `/api/dashboard/summary`
 - Purpose: Provide actual infrastructure counts for the dashboard.
+- Status: Implemented and tested.
 
-Proposed response:
+The API retrieves counts from the available datasets.
 
-```json
-{
-  "roads": 1591,
-  "drainage_features": 122,
-  "kwa_observations": 8
-}
-```
+Current dataset counts:
 
-These numbers represent the currently collected source records. The API must calculate counts from the available datasets rather than hardcode them.
+- Roads: 1,591
+- Drainage features: 122
+- KWA observations: 8
 
-### 4.2 Road Infrastructure
+These numbers represent collected source records, not confirmed infrastructure failures.
+
+### 3.4 Road Infrastructure
 
 - Method: `GET`
-- Endpoint: `/api/infrastructure/roads`
+- Endpoint: `/api/infrastructure/roads/`
 - Purpose: Retrieve Kottayam road features for map display.
+- Status: Implemented and tested.
 
-Proposed query parameters:
+Supported query parameters:
 
 - `block_id`: Filter by block.
 - `category`: Filter by road category.
 - `limit`: Maximum number of records.
 - `offset`: Number of records to skip.
 
-Default limit: 200 records.
-
 Response format: GeoJSON FeatureCollection using WGS84 coordinates (EPSG:4326).
 
-The response should include road attributes such as road name, category, ownership and available identifiers.
+The response includes available road attributes such as road name, category, ownership and identifiers.
 
-### 4.3 Drainage Infrastructure
+The API supports pagination and filtering.
+
+Verified MDR category filter: 129 matching records.
+
+### 3.5 Drainage Infrastructure
 
 - Method: `GET`
-- Endpoint: `/api/infrastructure/drainage`
+- Endpoint: `/api/infrastructure/drainage/`
 - Purpose: Retrieve drainage features for map display.
+- Status: Implemented and tested.
 
-Proposed query parameters:
+Supported query parameters:
 
 - `limit`: Maximum number of records.
 - `offset`: Number of records to skip.
 
 Response format: GeoJSON FeatureCollection using WGS84 coordinates.
 
+The dataset contains 122 drainage features collected from OpenStreetMap.
+
 OpenStreetMap attribution must be displayed wherever its drainage data is used.
 
-### 4.4 KWA Observations
+Attribution: © OpenStreetMap contributors.
+
+### 3.6 KWA Observations
+
+#### Get All KWA Observations
 
 - Method: `GET`
-- Endpoint: `/api/observations/kwa`
+- Endpoint: `/api/observations/kwa/`
 - Purpose: Retrieve structured observations extracted from the KWA Internal Audit Report.
+- Status: Implemented and tested.
 
-Proposed response:
+The API supports pagination and filtering by:
 
-```json
-[
-  {
-    "observation_id": "KWA001",
-    "location": "Mukkada",
-    "infrastructure_type": "Water",
-    "observation_type": "Incomplete construction",
-    "description": "Observation details",
-    "source_page": "14-15",
-    "data_origin": "real_document"
-  }
-]
-```
+- Location
+- Category
+- Infrastructure type
 
-The API should preserve source document and page information so users can trace each observation to its original report.
+The response preserves observation descriptions, project names, status, affected consumers and source document/page details.
 
-### 4.5 KWA Observation by ID
+#### Get KWA Observation by ID
 
 - Method: `GET`
 - Endpoint: `/api/observations/kwa/<observation_id>`
 - Purpose: Retrieve an individual KWA observation with its source details.
+- Status: Implemented and tested.
 
-### 4.6 Other Planned Modules
+The dataset contains eight observations extracted from the KWA Internal Audit Report.
 
-- User authentication and role management.
-- Infrastructure asset management.
-- Public incident reporting.
-- Document upload (PDF and DOCX).
-- NLP-based incident information extraction.
-- Knowledge Graph search.
-- Failure risk prediction.
-- Maintenance recommendations.
+Data origin: `real_document`.
 
-Exact request and response formats for these modules will be documented before implementation.
+These observations describe documented project and infrastructure issues. They should not all be treated as confirmed leakage or repair incidents.
 
-## 5. Frontend Integration Rules
+## 4. Incident Management API
 
-- Communicate with Flask through HTTP API requests.
-- Use `http://localhost:5000` as the backend base URL during local development.
-- Do not hardcode database records or present sample statistics as real data.
-- Display loading, empty and error states when fetching data.
-- Keep API calls separate from reusable UI components where practical.
-- Use the agreed endpoint names and response structures.
-- Display appropriate source attribution for external datasets.
-- Do not assume planned endpoints are available until implemented and tested.
+The Incident Management API allows users to register and retrieve infrastructure incidents related to roads, water pipelines and drainage systems in Kottayam district.
 
-## 6. Backend Integration Rules
+### 4.1 Register a New Incident
 
-- Return JSON responses from API endpoints.
-- Use appropriate HTTP status codes.
-- Validate incoming data.
-- Handle missing records and invalid requests.
-- Keep database and dataset operations in the backend.
-- Do not expose database credentials or sensitive information.
-- Use pagination for large geographical datasets.
-- Return simplified geographical data where appropriate to reduce frontend loading time.
-- Preserve source information and data origin for collected records.
-
-## 7. Current Development Status
-
-### Implemented Backend APIs
-
-The following APIs have been implemented and tested successfully:
-
-**1. Health Check**
-- `GET /api/health`
-- Checks backend and database connectivity.
-
-**2. Location Management**
-- `POST /api/locations/` – Add a location.
-- `GET /api/locations/` – Retrieve all locations.
-- `GET /api/locations/<location_id>` – Retrieve a specific location.
-- `DELETE /api/locations/<location_id>` – Temporarily disabled until authentication is implemented.
-- Latitude and longitude validation implemented.
-
-**3. Dashboard Summary**
-- `GET /api/dashboard/summary`
-- Retrieves actual dataset counts:
-  - Roads: 1,591
-  - Drainage features: 122
-  - KWA observations: 8
-
-**4. Road Infrastructure**
-- `GET /api/infrastructure/roads/`
-- Returns GeoJSON road features.
-- Supports pagination using `limit` and `offset`.
-- Supports filtering by road category and block ID.
-- Tested MDR category filter: 129 matching records.
-- Coordinate system: EPSG:4326.
-
-**5. Drainage Infrastructure**
-- `GET /api/infrastructure/drainage/`
-- Returns GeoJSON drainage features from OpenStreetMap.
-- Supports pagination using `limit` and `offset`.
-- Verified 122 features.
-- Coordinate system: EPSG:4326.
-- Attribution: © OpenStreetMap contributors.
-
-**6. KWA Observations**
-- `GET /api/observations/kwa/`
-- `GET /api/observations/kwa/<observation_id>`
-- Supports pagination and filtering by location, category and infrastructure type.
-- Preserves observation descriptions, project names, status, affected consumers and source document/page details.
-- Verified 8 observations from the KWA Internal Audit Report.
-- Data origin: `real_document`.
-
-
-## Incident Management API
-
-The Incident Management API allows users to report and retrieve infrastructure incidents related to roads, water pipelines and drainage systems in Kottayam district.
-
-### 1. Register a New Incident
-
-**Endpoint:** `POST /api/incidents/`
+- Method: `POST`
+- Endpoint: `/api/incidents/`
+- Status: Implemented and tested.
 
 **Purpose:** Registers a new infrastructure incident in the UrbanMind database.
 
@@ -345,16 +221,19 @@ The Incident Management API allows users to report and retrieve infrastructure i
 ```
 
 **Supported Infrastructure Types:**
+
 - `road`
 - `water_pipeline`
 - `drainage`
 
 **Required Fields:**
+
 - `infrastructure_type`
 - `incident_type`
 - `description`
 
 **Optional Fields:**
+
 - `location_id`
 - `incident_date`
 
@@ -367,54 +246,94 @@ The Incident Management API allows users to report and retrieve infrastructure i
 }
 ```
 
-### 2. Retrieve All Incidents
+### 4.2 Retrieve All Incidents
 
-**Endpoint:** `GET /api/incidents/`
+- Method: `GET`
+- Endpoint: `/api/incidents/`
+- Status: Implemented and tested.
 
 **Purpose:** Retrieves all registered infrastructure incidents, including their associated location details.
 
-**Successful Response:** HTTP 200
+Successful response: HTTP 200.
 
 Returns the total number of incidents and their details.
 
-### 3. Filter Incidents by Infrastructure Type
+### 4.3 Filter Incidents by Infrastructure Type
 
-**Endpoint:** `GET /api/incidents/?infrastructure_type=road`
+- Method: `GET`
+- Endpoint: `/api/incidents/?infrastructure_type=road`
+- Status: Implemented and tested.
 
 **Purpose:** Retrieves incidents belonging to a specific infrastructure category.
 
-**Supported Filters:**
+Supported filters:
+
 - `road`
 - `water_pipeline`
 - `drainage`
 
-### 4. Filter Incidents by Status
+### 4.4 Filter Incidents by Status
 
-**Endpoint:** `GET /api/incidents/?status=pending`
+- Method: `GET`
+- Endpoint: `/api/incidents/?status=pending`
+- Status: Implemented and tested.
 
 **Purpose:** Retrieves incidents based on their current status.
 
-**Supported Status Values:**
+Supported status values:
+
 - `pending`
 - `verified`
 - `in_progress`
 - `resolved`
 
-### 5. Retrieve an Individual Incident
+### 4.5 Retrieve an Individual Incident
 
-**Endpoint:** `GET /api/incidents/<incident_id>`
-
-**Example:** `GET /api/incidents/1`
+- Method: `GET`
+- Endpoint: `/api/incidents/<incident_id>`
+- Example: `GET /api/incidents/1`
+- Status: Implemented and tested.
 
 **Purpose:** Retrieves the details of a specific incident using its unique ID.
 
-**Successful Response:** HTTP 200
-
 Returns incident details, infrastructure type, description, date, status and associated location information.
 
-### Input Validation
+### 4.6 Update Incident Status
 
-The API performs the following validations:
+- Method: `PUT`
+- Endpoint: `/api/incidents/<incident_id>/status`
+- Status: Implemented and tested.
+
+**Purpose:** Updates the current status of an existing infrastructure incident.
+
+**Request Body:**
+
+```json
+{
+  "status": "verified"
+}
+```
+
+Supported status values:
+
+- `pending`
+- `verified`
+- `in_progress`
+- `resolved`
+
+Validation:
+
+- Checks whether the incident exists.
+- Validates the supplied status.
+- Rejects unsupported status values.
+
+Successful response: HTTP 200.
+
+The API returns a confirmation message when the status is updated successfully.
+
+### 4.7 Incident Input Validation
+
+The Incident Management API performs the following validations:
 
 1. Checks whether the infrastructure type is supported.
 2. Ensures that incident type and description are provided.
@@ -422,15 +341,17 @@ The API performs the following validations:
 4. Checks whether the referenced location exists.
 5. Validates the incident date using the `YYYY-MM-DD` format.
 6. Rejects invalid status and infrastructure type filters.
+7. Checks whether the incident exists before updating its status.
+8. Rejects unsupported incident status values.
 
-### Error Responses
+### 4.8 Incident Error Responses
 
 | HTTP Status | Description |
 |---|---|
 | 400 | Invalid input or missing required information |
 | 404 | Location or incident not found |
 | 201 | Incident successfully registered |
-| 200 | Incident data retrieved successfully |
+| 200 | Incident data retrieved or updated successfully |
 
 **Database:** SQLite (`urbanmind.db`)
 
@@ -438,12 +359,269 @@ The API performs the following validations:
 
 **Testing:** Tested using PowerShell HTTP requests.
 
-**Current Limitation:** User authentication, officer verification, infrastructure asset linking and incident update operations are not yet implemented.
+**Current Limitations:**
 
+- User authentication and officer verification are pending.
+- Infrastructure asset linking is pending.
+- Incident status updates are implemented.
+- Incident status is not automatically changed when a repair is recorded.
 
-### Current Development Status
+## 5. Repair and Maintenance API
 
-Completed:
+The Repair Management API records maintenance activities associated with infrastructure incidents.
+
+It allows repair information to be stored and retrieved along with the corresponding incident details.
+
+### 5.1 Record a Repair
+
+- Method: `POST`
+- Endpoint: `/api/repairs/`
+- Status: Implemented and tested.
+
+**Purpose:** Records repair details for an existing incident.
+
+**Request Body:**
+
+```json
+{
+  "incident_id": 1,
+  "description": "Damaged pipeline section repaired and leakage stopped.",
+  "repair_date": "2026-12-25",
+  "maintenance_cost": 2500
+}
+```
+
+**Required Fields:**
+
+- `incident_id`
+- `description`
+
+**Optional Fields:**
+
+- `repair_date`
+- `maintenance_cost`
+
+**Successful Response:** HTTP 201
+
+Returns a success message, repair ID and associated incident ID.
+
+### 5.2 Retrieve All Repairs
+
+- Method: `GET`
+- Endpoint: `/api/repairs/`
+- Status: Implemented and tested.
+
+**Purpose:** Retrieves all recorded repair activities along with their associated incident details.
+
+The response includes:
+
+- Repair ID
+- Incident ID
+- Repair date
+- Repair description
+- Maintenance cost
+- Infrastructure type
+- Incident type
+- Original incident description
+
+### 5.3 Filter Repairs by Incident ID
+
+- Method: `GET`
+- Endpoint: `/api/repairs/?incident_id=1`
+- Status: Implemented and tested.
+
+**Purpose:** Retrieves repair records associated with a particular incident.
+
+The API validates the supplied incident ID and returns the matching repair records.
+
+### 5.4 Retrieve an Individual Repair
+
+- Method: `GET`
+- Endpoint: `/api/repairs/<repair_id>`
+- Example: `GET /api/repairs/1`
+- Status: Implemented and tested.
+
+**Purpose:** Retrieves a specific repair record along with its associated incident details.
+
+### 5.5 Repair Input Validation
+
+The Repair Management API performs the following validations:
+
+1. Validates the incident ID.
+2. Checks whether the referenced incident exists.
+3. Requires a non-empty repair description.
+4. Validates the repair date using the `YYYY-MM-DD` format.
+5. Rejects non-numeric maintenance costs.
+6. Rejects negative maintenance costs.
+
+### 5.6 Repair Error Responses
+
+| HTTP Status | Description |
+|---|---|
+| 400 | Invalid input or missing required information |
+| 404 | Referenced incident or repair record not found |
+| 201 | Repair successfully recorded |
+| 200 | Repair data retrieved successfully |
+
+**Database:** SQLite (`urbanmind.db`)
+
+**Backend Framework:** Flask
+
+**Testing:** Tested using PowerShell HTTP requests.
+
+**Current Limitations:**
+
+- User authentication and identification of the person performing the repair are pending.
+- Automatic incident status updates after repair are not implemented.
+- Historical repair records are currently limited to the records entered into the system.
+
+## 6. Planned API Modules
+
+The following modules are planned for future implementation.
+
+### 6.1 User Authentication and Role Management
+
+- User registration and login.
+- Role-based access for public users, data-entry officers, engineers and administrators.
+- Authentication and authorization for protected operations.
+
+### 6.2 Infrastructure Asset Management
+
+- Register infrastructure assets.
+- Associate assets with geographical locations.
+- Maintain asset details for roads, water pipelines and drainage systems.
+
+### 6.3 Document Upload and NLP Extraction
+
+- Upload PDF and DOCX documents.
+- Extract infrastructure incident and maintenance information.
+- Identify incident type, location, date, affected infrastructure and repair details.
+- Allow extracted information to be reviewed and validated before saving.
+
+### 6.4 Knowledge Graph Integration
+
+- Connect locations, infrastructure assets, incidents and repairs.
+- Search related infrastructure history.
+- Identify relationships between recurring incidents and maintenance activities.
+
+### 6.5 Historical Failure Analysis
+
+- Analyse recorded incidents and repair history.
+- Identify recurring problems and frequently affected locations.
+- Examine maintenance patterns and incident frequency.
+
+### 6.6 Failure Risk Prediction
+
+- Develop machine learning models using suitable historical infrastructure data.
+- Estimate potential infrastructure failure risks.
+- Evaluate model performance using appropriate testing methods.
+
+### 6.7 Maintenance Recommendations
+
+- Identify infrastructure locations that may require inspection.
+- Generate recommendations based on incident history, repairs and predicted risks.
+- Provide understandable reasons for suggested maintenance actions.
+
+## 7. Frontend Integration Rules
+
+- Communicate with Flask through HTTP API requests.
+- Use `http://localhost:5000` as the backend base URL during local development.
+- Do not hardcode database records or present sample statistics as real data.
+- Display loading, empty and error states when fetching data.
+- Keep API calls separate from reusable UI components where practical.
+- Use the agreed endpoint names and response structures.
+- Display appropriate source attribution for external datasets.
+- Do not assume planned endpoints are available until implemented and tested.
+
+## 8. Backend Integration Rules
+
+- Return JSON responses from API endpoints.
+- Use appropriate HTTP status codes.
+- Validate incoming data.
+- Handle missing records and invalid requests.
+- Keep database and dataset operations in the backend.
+- Do not expose database credentials or sensitive information.
+- Use pagination for large geographical datasets.
+- Return simplified geographical data where appropriate to reduce frontend loading time.
+- Preserve source information and data origin for collected records.
+- Verify database relationships before inserting associated records.
+
+## 9. Current Development Status
+
+### 9.1 Implemented Backend APIs
+
+The following APIs have been implemented and tested:
+
+**1. Health Check**
+
+- `GET /api/health`
+- Checks backend and database connectivity.
+
+**2. Location Management**
+
+- `POST /api/locations/` – Add a location.
+- `GET /api/locations/` – Retrieve all locations.
+- `GET /api/locations/<location_id>` – Retrieve a specific location.
+- `DELETE /api/locations/<location_id>` – Temporarily disabled until authentication is implemented.
+- Latitude and longitude validation implemented.
+
+**3. Dashboard Summary**
+
+- `GET /api/dashboard/summary`
+- Retrieves actual dataset counts:
+  - Roads: 1,591
+  - Drainage features: 122
+  - KWA observations: 8
+
+**4. Road Infrastructure**
+
+- `GET /api/infrastructure/roads/`
+- Returns GeoJSON road features.
+- Supports pagination using `limit` and `offset`.
+- Supports filtering by road category and block ID.
+- Verified MDR category filter: 129 matching records.
+- Coordinate system: EPSG:4326.
+
+**5. Drainage Infrastructure**
+
+- `GET /api/infrastructure/drainage/`
+- Returns GeoJSON drainage features from OpenStreetMap.
+- Supports pagination using `limit` and `offset`.
+- Verified 122 features.
+- Coordinate system: EPSG:4326.
+- Attribution: © OpenStreetMap contributors.
+
+**6. KWA Observations**
+
+- `GET /api/observations/kwa/`
+- `GET /api/observations/kwa/<observation_id>`
+- Supports pagination and filtering by location, category and infrastructure type.
+- Preserves observation descriptions, project names, status, affected consumers and source document/page details.
+- Verified eight observations from the KWA Internal Audit Report.
+- Data origin: `real_document`.
+
+**7. Incident Management**
+
+- `POST /api/incidents/` – Register a new incident.
+- `GET /api/incidents/` – Retrieve all incidents.
+- `GET /api/incidents/?infrastructure_type=road` – Filter by infrastructure type.
+- `GET /api/incidents/?status=pending` – Filter by status.
+- `GET /api/incidents/<incident_id>` – Retrieve an individual incident.
+- `PUT /api/incidents/<incident_id>/status` – Update incident status.
+- Supports roads, water pipelines and drainage.
+- Includes input validation and database record checks.
+
+**8. Repair and Maintenance Management**
+
+- `POST /api/repairs/` – Record a repair.
+- `GET /api/repairs/` – Retrieve all repairs.
+- `GET /api/repairs/?incident_id=1` – Retrieve repairs for a specific incident.
+- `GET /api/repairs/<repair_id>` – Retrieve an individual repair.
+- Links repair records to their corresponding incidents.
+- Includes input validation and incident existence checks.
+
+### 9.2 Completed Project Foundations
+
 - Flask backend foundation.
 - SQLite database and initial tables.
 - Location Management API.
@@ -451,28 +629,41 @@ Completed:
 - Road Infrastructure API.
 - Drainage Infrastructure API.
 - KWA Observations API.
-- API validation and testing.
+- Incident Management API.
+- Incident status update functionality.
+- Repair and Maintenance API.
+- Initial geographical datasets for Kottayam.
+- Initial Knowledge Graph construction.
+- React frontend dashboard and infrastructure pages.
+- Interactive map displaying road and drainage features.
 
-Pending:
-- Authentication and role-based access.
-- Infrastructure asset management.
-- Incident reporting and management.
+### 9.3 Pending Development
+
+- User authentication and role-based access.
+- Infrastructure asset management and linking.
 - Document upload and NLP extraction.
-- Knowledge Graph API integration.
-- Failure prediction and risk analysis.
-- Maintenance recommendations.
-- Frontend integration and testing.
+- Knowledge Graph API integration and exploration.
+- Historical incident and repair analysis.
+- Failure risk prediction.
+- Explainable maintenance recommendations.
+- Frontend integration and testing of incident and repair management.
+- Further end-to-end system testing.
 
-## 8. Important Data Limitations
+## 10. Important Data Limitations
 
 - Road records represent infrastructure inventory, not confirmed road damage incidents.
 - Drainage records represent mapped drainage features, not verified drainage failures.
 - KWA audit observations describe project and infrastructure issues documented in an audit; they are not all confirmed leakage or repair incidents.
 - Current datasets do not yet provide a complete historical failure and maintenance record.
-- Failure prediction must be developed and evaluated using suitable historical data. Any sample or simulated records must be clearly identified.
+- The current incident and repair records entered for API testing must not be treated as verified historical evidence.
+- Failure prediction must be developed and evaluated using suitable historical data.
+- Any sample or simulated records must be clearly identified.
+- Model performance must be evaluated before presenting predictions as reliable.
 
-## 9. Important Note
+## 11. Important Note
 
 This document must be updated whenever an API is added, modified or removed.
 
-Both frontend and backend development must follow the latest agreed API contract. Implemented endpoints must be tested before being marked as completed.
+Both frontend and backend development must follow the latest agreed API contract.
+
+Implemented endpoints must be tested before being marked as completed.

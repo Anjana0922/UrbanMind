@@ -33,7 +33,7 @@ def add_incident():
     location_id = data.get("location_id")
     incident_date = data.get("incident_date")
 
-    if infrastructure_type not in VALID_INFRASTRUCTURE_TYPES:
+    if not isinstance(infrastructure_type, str) or infrastructure_type not in VALID_INFRASTRUCTURE_TYPES:
         return jsonify({"error": "Invalid infrastructure type"}), 400
 
     if not isinstance(incident_type, str) or not incident_type.strip():
@@ -46,10 +46,13 @@ def add_incident():
         if type(location_id) is not int or location_id <= 0:
             return jsonify({"error": "Invalid location ID"}), 400
 
-    if incident_date:
+    if incident_date is not None:
+        if not isinstance(incident_date, str):
+            return jsonify({"error": "Invalid date. Use YYYY-MM-DD"}), 400
+
         try:
             date.fromisoformat(incident_date)
-        except (ValueError, TypeError):
+        except ValueError:
             return jsonify({"error": "Invalid date. Use YYYY-MM-DD"}), 400
 
     connection = get_db_connection()
@@ -166,6 +169,53 @@ def get_incident(incident_id):
             return jsonify({"error": "Incident not found"}), 404
 
         return jsonify(dict(row)), 200
+
+    finally:
+        connection.close()
+
+
+# Update the status of an incident
+@incident_bp.route("/<int:incident_id>/status", methods=["PUT"])
+def update_incident_status(incident_id):
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON data"}), 400
+
+    new_status = data.get("status")
+
+    if not isinstance(new_status, str) or new_status not in VALID_STATUSES:
+        return jsonify({
+            "error": "Invalid status. Use pending, verified, in_progress or resolved"
+        }), 400
+
+    connection = get_db_connection()
+
+    try:
+        incident = connection.execute(
+            "SELECT id FROM incidents WHERE id = ?",
+            (incident_id,)
+        ).fetchone()
+
+        if incident is None:
+            return jsonify({"error": "Incident not found"}), 404
+
+        connection.execute(
+            """
+            UPDATE incidents
+            SET status = ?
+            WHERE id = ?
+            """,
+            (new_status, incident_id)
+        )
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Incident status updated successfully",
+            "incident_id": incident_id,
+            "status": new_status
+        }), 200
 
     finally:
         connection.close()

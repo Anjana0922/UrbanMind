@@ -1,206 +1,338 @@
-# UrbanMind Task Tracker
 
-## Current Phase
-Backend Foundation and Incident Management – Initial Frontend and Infrastructure APIs Completed.
 
-## Completed – Project Planning and Setup
+# UrbanMind – Task Tracker
 
-- [x] Project topic selected.
-- [x] Initial project concept discussed.
-- [x] User roles identified.
-- [x] Laptop specifications checked.
-- [x] Development responsibilities divided.
-- [x] Python virtual environment created.
-- [x] Required Python packages installed.
-- [x] React + Vite frontend project initialized.
-- [x] Flask backend application initialized.
-- [x] GitHub repository created.
-- [x] Initial project documentation prepared.
+**Project Title:** UrbanMind: An Intelligent Infrastructure Memory and Failure Prediction System
 
-## Completed – 22 December 2026
+**Study Area:** Kottayam District, Kerala, India
 
-### Database and Backend Setup
+**Technology Stack:** React, Vite, Python Flask, SQLite, NetworkX, Pandas, NumPy and Scikit-learn.
 
-- [x] Create initial SQLite database tables.
-- [x] Integrate SQLite with Flask backend.
-- [x] Implement Location Management API.
-- [x] Test location insertion and retrieval.
+**Last Updated:** 25 December 2026
 
-### Geographical Dataset Collection
+---
 
-- [x] Download Kerala road network dataset.
-- [x] Inspect road dataset attributes and records.
-- [x] Identify Kottayam district boundary.
-- [x] Verify geographical coordinate systems.
+## 1. Project Planning and Environment Setup
 
-## Completed – 23 December 2026
+| Task | Status |
+|---|---|
+| Analyse project requirements and objectives | Completed |
+| Identify major system modules | Completed |
+| Plan the system architecture and workflow | Completed |
+| Select the development technologies | Completed |
+| Create Python virtual environment | Completed |
+| Install required Python libraries | Completed |
+| Create React frontend using Vite | Completed |
+| Set up Flask backend | Completed |
+| Configure frontend-backend communication using CORS | Completed |
+| Create GitHub repository | Completed |
 
-### Geographical Dataset Collection
+## 2. Database and Backend Foundation
 
-- [x] Extract road records within Kottayam district.
-- [x] Verify 1,591 extracted road records.
-- [x] Analyse road categories, ownership and block distribution.
-- [x] Collect Kottayam drainage data from OpenStreetMap.
-- [x] Verify 122 drainage features.
+| Task | Status |
+|---|---|
+| Configure SQLite database | Completed |
+| Create database connection module | Completed |
+| Create users table | Completed |
+| Create locations table | Completed |
+| Create infrastructure assets table | Completed |
+| Create incidents table | Completed |
+| Create repairs table | Completed |
+| Implement database initialization | Completed |
+| Implement database migration for incident infrastructure type | Completed |
+| Implement backend health-check endpoint | Completed |
 
-### Water Infrastructure Data
+## 3. Dataset Collection and Processing
 
-- [x] Explore Kerala Water Authority Geo-O&M and JJM portals.
-- [x] Examine KWA Project Division Kottayam Internal Audit Report.
-- [x] Extract eight infrastructure audit observations.
-- [x] Prepare a structured KWA observations dataset.
-- [x] Verify the structured observations.
+### 3.1 Road Infrastructure
 
-### Knowledge Graph
+| Task | Status |
+|---|---|
+| Identify and download Kerala road dataset | Completed |
+| Obtain Kottayam district boundary | Completed |
+| Extract road records within Kottayam boundary | Completed |
+| Verify extracted geographical records | Completed |
+| Analyse road categories and ownership | Completed |
+| Check duplicate road identifiers | Completed |
 
-- [x] Build an initial KWA Knowledge Graph.
-- [x] Implement location-based graph search.
-- [x] Integrate road and drainage records into the infrastructure graph.
-- [x] Preserve all 1,591 road records despite duplicate source IDs.
-- [x] Verify the integrated graph containing 1,744 nodes and 1,753 relationships.
+**Current dataset:** 1,591 road features.
 
-## Completed – 24 December 2026
+### 3.2 Drainage Infrastructure
 
-### Backend API Development
+| Task | Status |
+|---|---|
+| Explore available drainage data sources | Completed |
+| Collect Kottayam drainage features from OpenStreetMap | Completed |
+| Save drainage data in GeoJSON format | Completed |
+| Verify drainage features and coordinates | Completed |
+| Record OpenStreetMap attribution requirements | Completed |
 
-- [x] Create `backend/requirements.txt` to document Python dependencies.
-- [x] Improve Location Management API input validation.
-- [x] Validate latitude and longitude values and ranges.
-- [x] Temporarily disable location deletion until authentication is implemented.
-- [x] Test Location API validation and error responses.
-- [x] Implement Dashboard Summary API using actual dataset files.
-- [x] Retrieve road, drainage and KWA observation counts through the dashboard API.
-- [x] Implement Road Infrastructure API with GeoJSON output.
-- [x] Implement road pagination using limit and offset.
-- [x] Implement road filtering by category and block ID.
-- [x] Test MDR road filtering and verify 129 matching records.
-- [x] Implement Drainage Infrastructure API using OpenStreetMap GeoJSON data.
-- [x] Implement drainage pagination and verify 122 features.
-- [x] Include OpenStreetMap attribution in the drainage API response.
-- [x] Implement KWA Observations API using the structured audit dataset.
-- [x] Implement individual KWA observation retrieval using observation ID.
-- [x] Implement KWA filtering by location, category and infrastructure type.
-- [x] Test KWA observation retrieval and filtering.
-- [x] Update `API_CONTRACT.md` with implemented API details.
+**Current dataset:** 122 drainage features.
 
-### Frontend Development
+### 3.3 Water Infrastructure and KWA Records
 
-- [x] Develop the UrbanMind React dashboard layout.
-- [x] Add navigation between application sections.
-- [x] Develop Roads, Water Pipelines and Drainage pages.
-- [x] Display actual infrastructure dataset counts.
-- [x] Develop the interactive Kottayam infrastructure map.
-- [x] Display road and drainage features on the map.
-- [x] Implement map popups and layer visibility controls.
-- [x] Connect frontend pages with the Flask backend APIs.
-- [x] Develop the Locations page for adding and viewing locations.
-- [x] Test dashboard data display and backend connectivity.
-- [x] Test interactive map features and road search.
-- [x] Commit and push frontend changes to GitHub.
+| Task | Status |
+|---|---|
+| Explore Kerala Water Authority data portals | Completed |
+| Examine available KWA project and audit information | Completed |
+| Inspect KWA Internal Audit Report for Kottayam | Completed |
+| Extract relevant infrastructure observations | Completed |
+| Prepare structured KWA observation dataset | Completed |
+| Verify observation IDs and source references | Completed |
+| Obtain detailed historical water pipeline failure and repair records | Pending |
 
-## Completed – 25 December 2026
+**Current dataset:** 8 structured KWA audit observations.
 
-### Incident Management API
+**Data limitation:** KWA audit observations describe documented infrastructure and project issues. They are not all confirmed water leakage incidents.
 
-- [x] Add `infrastructure_type` column to the existing incidents database table using a safe database migration.
-- [x] Support road, water pipeline and drainage incident categories.
-- [x] Create `backend/routes/incident_routes.py`.
-- [x] Register the Incident Management blueprint in the Flask application.
-- [x] Implement incident registration using POST.
-- [x] Implement retrieval of all incidents using GET.
-- [x] Implement filtering by infrastructure type.
-- [x] Implement filtering by incident status.
-- [x] Implement individual incident retrieval using incident ID.
-- [x] Validate infrastructure types and required fields.
-- [x] Validate location IDs and check whether locations exist.
-- [x] Validate incident dates using the YYYY-MM-DD format.
-- [x] Test successful incident registration and retrieval.
-- [x] Test invalid infrastructure types, locations and dates.
-- [x] Test missing required information.
-- [x] Test individual incident retrieval and nonexistent incident handling.
-- [x] Update `API_CONTRACT.md` with Incident Management API details.
+## 4. Knowledge Graph Development
 
-**Testing Note:** Incident registration, retrieval, individual retrieval and input validation were tested successfully. Status filtering is implemented but has not yet been separately tested.
+| Task | Status |
+|---|---|
+| Study Knowledge Graph structure and relationships | Completed |
+| Develop initial KWA Knowledge Graph using NetworkX | Completed |
+| Create location, project, infrastructure and observation nodes | Completed |
+| Establish relationships between graph entities | Completed |
+| Implement location-based graph querying | Completed |
+| Integrate Kottayam road features | Completed |
+| Integrate Kottayam drainage features | Completed |
+| Verify integrated infrastructure graph | Completed |
+| Integrate incident and repair records into the Knowledge Graph | Pending |
+| Develop Knowledge Graph API for frontend access | Pending |
+| Implement advanced relationship-based queries | Pending |
 
-## Verified API Dataset Counts
+**Current integrated graph:**
 
-| Dataset | Records |
-|---|---:|
-| Kottayam road records | 1,591 |
-| MDR road records | 129 |
-| Kottayam drainage features | 122 |
-| KWA audit observations | 8 |
+- Total nodes: 1,744
+- Total relationships: 1,753
+- Road features: 1,591
+- Drainage features: 122
+- KWA audit observations: 8
 
-## In Progress
+## 5. Backend API Development
 
-### Dataset Collection and Knowledge Graph Improvement
+### 5.1 Location Management API
 
-- [ ] Continue collecting genuine road damage and maintenance records.
-- [ ] Identify additional water pipeline incident and maintenance records.
-- [ ] Collect additional drainage incident information.
-- [ ] Improve infrastructure and location relationships in the Knowledge Graph.
-- [ ] Identify suitable sources for historical infrastructure failure information.
+| Task | Status |
+|---|---|
+| Add location endpoint | Completed |
+| Retrieve all locations | Completed |
+| Retrieve location by ID | Completed |
+| Validate location names | Completed |
+| Validate latitude and longitude | Completed |
+| Implement location deletion restriction until authentication | Completed |
 
-## Pending – Frontend Improvements
+### 5.2 Dashboard Summary API
 
-- [ ] Develop the incident reporting interface.
-- [ ] Display reported incidents in the frontend.
-- [ ] Add incident search and filtering.
-- [ ] Display saved locations on the infrastructure map.
-- [ ] Develop Knowledge Graph visualisation.
-- [ ] Develop failure risk and maintenance recommendation views.
+| Task | Status |
+|---|---|
+| Develop dashboard summary endpoint | Completed |
+| Retrieve actual road dataset count | Completed |
+| Retrieve actual drainage dataset count | Completed |
+| Retrieve actual KWA observation count | Completed |
 
-## Pending – Backend Development
+### 5.3 Road Infrastructure API
 
-- [ ] Implement user authentication.
-- [ ] Implement role-based access control.
-- [ ] Implement infrastructure asset management.
-- [ ] Implement incident verification and status update operations.
-- [ ] Implement repair and maintenance record management.
-- [ ] Implement document upload for PDF and DOCX files.
-- [ ] Develop NLP-based information extraction.
-- [ ] Allow verification and storage of extracted information.
-- [ ] Improve Knowledge Graph construction and querying.
-- [ ] Integrate verified incidents and repairs into the Knowledge Graph.
-- [ ] Develop APIs for Knowledge Graph search and related information.
+| Task | Status |
+|---|---|
+| Develop road infrastructure endpoint | Completed |
+| Return road features in GeoJSON format | Completed |
+| Implement pagination | Completed |
+| Implement road category filtering | Completed |
+| Implement block ID filtering | Completed |
+| Verify road records and filtering | Completed |
 
-## Pending – Machine Learning
+### 5.4 Drainage Infrastructure API
 
-- [ ] Prepare and validate the ML dataset.
-- [ ] Identify suitable failure prediction features.
-- [ ] Generate clearly labelled synthetic records if necessary.
-- [ ] Train suitable lightweight ML models.
-- [ ] Evaluate model performance.
-- [ ] Develop explainable risk assessment.
-- [ ] Develop maintenance recommendation module.
+| Task | Status |
+|---|---|
+| Develop drainage infrastructure endpoint | Completed |
+| Return drainage features in GeoJSON format | Completed |
+| Implement pagination | Completed |
+| Verify drainage records | Completed |
 
-## Pending – Integration and Testing
+### 5.5 KWA Observations API
 
-- [ ] Integrate incident management with the frontend.
-- [ ] Integrate NLP, Knowledge Graph and ML modules.
-- [ ] Develop the complete dashboard and visualisations.
-- [ ] Test all major functionalities.
-- [ ] Validate the application using available infrastructure records.
-- [ ] Prepare project demonstration and evaluation documentation.
+| Task | Status |
+|---|---|
+| Develop endpoint to retrieve KWA observations | Completed |
+| Develop endpoint to retrieve an individual observation | Completed |
+| Implement pagination | Completed |
+| Implement location filtering | Completed |
+| Implement category filtering | Completed |
+| Implement infrastructure type filtering | Completed |
+| Preserve source document and page information | Completed |
 
-## Responsibility
+### 5.6 Incident Management API
 
-- Frontend: Claude
-- Backend and ML: ChatGPT
-- Integration and testing: Both
+| Task | Status |
+|---|---|
+| Add infrastructure type to incidents table | Completed |
+| Develop incident registration endpoint | Completed |
+| Develop endpoint to retrieve all incidents | Completed |
+| Develop endpoint to retrieve an individual incident | Completed |
+| Implement infrastructure type filtering | Completed |
+| Implement incident status filtering | Completed |
+| Implement incident status update endpoint | Completed |
+| Validate incident details and required fields | Completed |
+| Validate location references | Completed |
+| Validate incident dates | Completed |
+| Validate incident status values | Completed |
+| Test incident registration and retrieval | Completed |
+| Test incident status updates | Completed |
 
-## Latest Update
+### 5.7 Repair and Maintenance API
 
-**25 December 2026**
+| Task | Status |
+|---|---|
+| Develop repair registration endpoint | Completed |
+| Develop endpoint to retrieve all repairs | Completed |
+| Develop endpoint to retrieve repairs by incident ID | Completed |
+| Develop endpoint to retrieve an individual repair | Completed |
+| Validate incident references | Completed |
+| Validate repair descriptions | Completed |
+| Validate repair dates | Completed |
+| Validate maintenance costs | Completed |
+| Test repair registration | Completed |
+| Test retrieval of all repairs | Completed |
+| Test filtering repairs by incident ID | Completed |
+| Test retrieval of an individual repair | Completed |
+| Implement automatic incident status update after repair | Pending |
 
-Completed the initial database and backend foundation, geographical dataset collection and processing, KWA audit observation structuring, and initial Knowledge Graph development.
+**Current limitation:** Repair records are linked to incidents, but recording a repair does not automatically change the incident status.
 
-Implemented and tested the Location Management, Dashboard Summary, Road Infrastructure, Drainage Infrastructure and KWA Observations APIs.
+## 6. Frontend Development
 
-Developed and tested the initial Incident Management API, including incident registration, retrieval, filtering and input validation.
+| Task | Status |
+|---|---|
+| Set up React and Vite frontend | Completed |
+| Implement main application layout and navigation | Completed |
+| Connect frontend to Flask backend | Completed |
+| Display backend connection status | Completed |
+| Implement dashboard with actual dataset counts | Completed |
+| Develop Roads page | Completed |
+| Develop Water Pipelines page | Completed |
+| Develop Drainage page | Completed |
+| Implement road search and filtering interface | Completed |
+| Implement infrastructure pagination | Completed |
+| Develop interactive Kottayam map | Completed |
+| Display road features on the map | Completed |
+| Display drainage features on the map | Completed |
+| Implement map popups and layer controls | Completed |
+| Develop Locations page | Completed |
+| Implement incident management frontend | Pending |
+| Implement repair management frontend | Pending |
+| Display Knowledge Graph information | Pending |
+| Display failure risk predictions | Pending |
+| Display maintenance recommendations | Pending |
 
-Completed the initial frontend dashboard, infrastructure pages, interactive Kottayam map and Locations page using actual project data.
+## 7. NLP and Document Processing
 
-Updated the API contract to document the implemented endpoints.
+| Task | Status |
+|---|---|
+| Identify suitable document processing approach | Pending |
+| Implement PDF document upload | Pending |
+| Implement DOCX document upload | Pending |
+| Extract text from uploaded documents | Pending |
+| Identify infrastructure incident information using NLP | Pending |
+| Extract location, date and incident type | Pending |
+| Extract repair and maintenance information | Pending |
+| Validate extracted information | Pending |
+| Store verified extracted records in SQLite | Pending |
 
-Incident verification, repair management, document-based NLP extraction, advanced Knowledge Graph functionality, machine learning-based failure prediction and maintenance recommendations remain pending.
+## 8. Historical Analysis and Machine Learning
+
+| Task | Status |
+|---|---|
+| Collect suitable historical incident records | Pending |
+| Collect verified maintenance and repair history | Pending |
+| Prepare structured historical dataset | Pending |
+| Analyse incident frequency | Pending |
+| Identify recurring infrastructure problems | Pending |
+| Analyse repair frequency and maintenance patterns | Pending |
+| Prepare features for machine learning | Pending |
+| Develop failure risk prediction model | Pending |
+| Train and test the model | Pending |
+| Evaluate model performance | Pending |
+| Generate explainable risk results | Pending |
+
+## 9. Maintenance Recommendations
+
+| Task | Status |
+|---|---|
+| Identify factors affecting maintenance requirements | Pending |
+| Develop inspection priority logic | Pending |
+| Generate recommendations from incident history | Pending |
+| Incorporate failure risk results | Pending |
+| Provide explanations for recommendations | Pending |
+| Display recommendations on dashboard | Pending |
+
+## 10. Testing and Integration
+
+| Task | Status |
+|---|---|
+| Test backend health and database connection | Completed |
+| Test location API | Completed |
+| Test dashboard API | Completed |
+| Test road API | Completed |
+| Test drainage API | Completed |
+| Test KWA observations API | Completed |
+| Test incident registration and retrieval | Completed |
+| Test incident status updates | Completed |
+| Test repair registration and retrieval | Completed |
+| Test frontend dashboard integration | Completed |
+| Test interactive map | Completed |
+| Test complete incident-to-repair workflow | Pending |
+| Test NLP and document processing | Pending |
+| Test Knowledge Graph integration | Pending |
+| Test machine learning workflow | Pending |
+| Perform complete system testing | Pending |
+
+## 11. Documentation and Version Control
+
+| Task | Status |
+|---|---|
+| Create project guide | Completed |
+| Create API contract | Completed |
+| Maintain task tracker | Completed |
+| Maintain project changelog | Completed |
+| Create GitHub repository | Completed |
+| Commit initial backend and project changes | Completed |
+| Commit incident and repair management updates | Pending |
+| Maintain meaningful Git commits | Ongoing |
+| Prepare final technical documentation | Pending |
+| Prepare project report | Pending |
+
+---
+
+## 12. Current Development Summary – 25 December 2026
+
+### Completed Work
+
+- Initial project planning and development environment setup.
+- SQLite database and Flask backend foundation.
+- Collection and processing of Kottayam road and drainage datasets.
+- Extraction and structuring of KWA audit observations.
+- Initial Knowledge Graph construction and verification.
+- Location, dashboard, road, drainage and KWA APIs.
+- React dashboard, infrastructure pages and interactive map.
+- Incident registration, retrieval, filtering and status update APIs.
+- Repair registration and retrieval APIs.
+- Initial API testing using PowerShell.
+
+### Current Development Focus
+
+The project is moving from infrastructure inventory and basic data management towards maintaining an incident and repair history.
+
+### Major Remaining Work
+
+1. NLP-based document processing.
+2. Integration of incidents and repairs with the Knowledge Graph.
+3. Historical failure analysis.
+4. Machine learning-based failure risk prediction.
+5. Explainable maintenance recommendations.
+6. Frontend integration of incident and repair management.
+7. Complete system testing and documentation.
+
+**Important:** The existing inventory records and test incident/repair records are not sufficient to claim that failure prediction has been implemented or validated.
+

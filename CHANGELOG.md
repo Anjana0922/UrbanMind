@@ -1,178 +1,221 @@
-# UrbanMind Changelog
 
-This file records important project changes.
 
-## 21 December 2026
+# UrbanMind – Changelog
 
-- Created initial project coordination plan.
-- Divided development responsibilities between Claude and ChatGPT.
-- Selected proposed lightweight technology stack.
-- Established documentation and Git workflow.
+All notable development changes to the UrbanMind project are recorded in this file.
 
-## 22 December 2026
+The format follows a date-based development history.
 
-### Database and Backend
+---
 
-- Created the initial SQLite database structure.
-- Implemented Users, Locations, Infrastructure Assets, Incidents and Repairs tables.
-- Integrated database initialisation with the Flask backend.
-- Implemented and tested the Location Management API.
+## [25 December 2026] – Incident and Repair Management APIs
 
-### Dataset Collection and Inspection
+### Added
 
-- Downloaded the Kerala road network shapefile.
-- Inspected 34,766 road records and their attributes.
-- Downloaded the Kerala district boundary GeoJSON.
-- Identified the Kottayam administrative boundary.
-- Verified the coordinate systems of both datasets.
-- Prepared Python scripts for road and boundary inspection.
+- Added `infrastructure_type` field to the incidents table through a database migration.
+- Developed Incident Management API.
+- Implemented incident registration.
+- Implemented retrieval of all incidents.
+- Implemented retrieval of an individual incident.
+- Added filtering by infrastructure type.
+- Added filtering by incident status.
+- Implemented incident status update functionality.
+- Developed Repair and Maintenance API.
+- Implemented repair registration linked to existing incidents.
+- Implemented retrieval of all repair records.
+- Implemented filtering of repairs by incident ID.
+- Implemented retrieval of individual repair records.
+- Registered the Repair API blueprint in the Flask application.
 
-## 23 December 2026
+### Validation
 
-### Road Dataset Processing
+- Added validation for supported infrastructure types.
+- Added validation for incident descriptions and required fields.
+- Added location existence checks.
+- Added incident date validation.
+- Added incident status validation.
+- Added repair incident ID validation.
+- Added repair description validation.
+- Added repair date validation.
+- Added maintenance cost validation, including rejection of negative values.
 
-- Extracted 1,591 road records within the Kottayam district boundary.
-- Verified the extracted road geometries and preserved source attributes.
-- Analysed road categories, ownership and block-wise distribution.
-- Identified duplicate source road IDs and corrected the graph integration approach to preserve every road record.
+### Testing
 
-### Drainage Dataset Collection
-
-- Explored the Kerala LRIS drainage mapping portal.
-- Collected 122 drainage features for Kottayam using OpenStreetMap.
-- Exported and verified the drainage GeoJSON dataset.
-
-### Water Infrastructure Data Collection
-
-- Explored Kerala Water Authority Geo-O&M and JJM portals.
-- Examined the KWA Project Division Kottayam Internal Audit Report.
-- Extracted eight infrastructure audit observations.
-- Created and verified a structured KWA observations dataset.
-- Categorised observations based on their reported infrastructure issues.
-
-### Knowledge Graph Development
-
-- Implemented the initial KWA Knowledge Graph using NetworkX.
-- Created location-based graph search functionality.
-- Tested retrieval of the Mukkada infrastructure observation.
-- Integrated Kottayam road and drainage records into the infrastructure graph.
-- Verified the integrated graph containing 1,744 nodes and 1,753 relationships.
-
-### Current Development Status
-
-- Initial database and backend implementation completed.
-- Initial geographical datasets collected and processed.
-- Basic Knowledge Graph implementation completed.
-- React + Vite frontend project initialized.
-- Additional genuine incident and maintenance datasets still required.
-
-## 24 December 2026
-
-### Backend API Improvements
-
-- Improved Location Management API validation for area names, latitude and longitude.
-- Added coordinate range validation and tested invalid input handling.
-- Temporarily disabled location deletion until authentication is implemented.
-- Created `backend/requirements.txt` to document backend dependencies.
-
-### Dashboard API Development
-
-- Implemented the Dashboard Summary API.
-- Integrated actual road, drainage and KWA dataset counts.
-- Verified dashboard response containing 1,591 road records, 122 drainage features and eight KWA observations.
-
-### Road Infrastructure API
-
-- Implemented the Road Infrastructure API.
-- Added GeoJSON responses with pagination.
-- Implemented filtering by road category and block ID.
-- Tested MDR filtering and verified 129 matching road records.
-
-### Drainage Infrastructure API
-
-- Implemented the Drainage Infrastructure API using the collected OpenStreetMap GeoJSON dataset.
-- Added pagination using limit and offset.
-- Verified retrieval of 122 drainage features.
-- Included OpenStreetMap attribution in the API response.
-
-### KWA Observations API
-
-- Implemented the KWA Observations API using the structured audit dataset.
-- Added individual observation retrieval using observation IDs.
-- Implemented filtering by location, category and infrastructure type.
-- Tested retrieval and filtering of actual KWA audit observations.
-- Verified the source document, page details and data origin in API responses.
-
-### Frontend Development
-
-- Developed the UrbanMind dashboard using React and Vite.
-- Implemented application navigation and dashboard layout.
-- Created Roads, Water Pipelines and Drainage pages.
-- Integrated the frontend with the Flask backend APIs.
-- Displayed actual infrastructure dataset counts.
-- Implemented the interactive Kottayam map with road and drainage features.
-- Added map popups, layer visibility controls and loading and error handling.
-- Developed the Locations page for adding and viewing locations.
-- Tested dashboard data, backend connectivity, map functionality and road search.
-- Committed and pushed frontend changes to GitHub.
-
-### API Documentation
-
-- Updated `API_CONTRACT.md` with the implemented endpoints, response details and current development status.
-
-## 25 December 2026
-
-### Incident Management Database Improvements
-
-- Added the `infrastructure_type` column to the existing incidents table using an SQLite database migration.
-- Preserved the existing database structure and records.
-- Supported road, water pipeline and drainage incident categories.
-
-### Incident Management API Development
-
-- Created `backend/routes/incident_routes.py`.
-- Registered the Incident Management blueprint in the Flask application.
-- Implemented incident registration using POST.
-- Implemented retrieval of all incidents using GET.
-- Implemented filtering by infrastructure type and incident status.
-- Implemented individual incident retrieval using incident ID.
-- Added validation for infrastructure types and required fields.
-- Added location ID validation and location existence checks.
-- Added incident date validation using the YYYY-MM-DD format.
-
-### Incident API Testing
-
-- Successfully tested registration of a water pipeline leakage incident in Vaikom.
-- Tested retrieval of all registered incidents.
-- Tested filtering by infrastructure type.
+- Tested incident registration.
+- Tested incident retrieval and filtering.
 - Tested individual incident retrieval.
-- Verified rejection of invalid infrastructure types.
-- Verified rejection of nonexistent location IDs.
-- Verified rejection of invalid date formats.
-- Verified rejection of missing descriptions.
-- Verified handling of nonexistent incident IDs.
-- Confirmed that incident details and associated location information are returned correctly.
+- Tested incident status updates.
+- Verified rejection of unsupported incident status values.
+- Tested repair registration.
+- Tested retrieval of all repair records.
+- Tested filtering repairs by incident ID.
+- Tested retrieval of an individual repair.
+- Verified that repair responses include their associated incident details.
 
-### API Documentation
+### Documentation
 
-- Updated `API_CONTRACT.md` with Incident Management API endpoints, request details, validation rules and response information.
-- Updated `TASK_TRACKER.md` to reflect completed backend and frontend development tasks.
+- Updated API contract to include Incident Management and Repair Management endpoints.
+- Updated task tracker to reflect the current development status.
+- Updated project changelog.
 
-### Current Development Status
+### Current Limitations
 
-- Health Check API implemented and tested.
-- Location Management API implemented and tested.
-- Dashboard Summary API implemented and tested.
-- Road Infrastructure API implemented and tested.
-- Drainage Infrastructure API implemented and tested.
-- KWA Observations API implemented and tested.
-- Initial Incident Management API implemented and tested.
-- React frontend dashboard and infrastructure pages developed and tested.
-- Interactive Kottayam infrastructure map implemented and tested.
-- Incident verification, repair management and authentication remain pending.
-- NLP-based document extraction and advanced Knowledge Graph integration remain pending.
-- Machine learning-based failure prediction and maintenance recommendations remain pending.
+- User authentication and role-based access are not yet implemented.
+- Infrastructure asset linking is pending.
+- Recording a repair does not automatically update incident status.
+- NLP-based document extraction and machine learning-based failure prediction are pending.
 
-## Future Updates
+---
 
-Record completed features, changed technologies, API changes, database changes and important fixes here.
+## [24 December 2026] – Backend Infrastructure APIs and Frontend Integration
+
+### Added
+
+- Improved Location Management API with input and coordinate validation.
+- Developed Dashboard Summary API using actual infrastructure dataset counts.
+- Developed Road Infrastructure API.
+- Added GeoJSON output for road features.
+- Implemented road pagination and filtering.
+- Developed Drainage Infrastructure API.
+- Added GeoJSON output for drainage features.
+- Implemented drainage pagination.
+- Developed KWA Observations API.
+- Added filtering and pagination for KWA observations.
+- Integrated frontend dashboard with backend APIs.
+- Displayed actual road, drainage and KWA observation counts on the dashboard.
+- Integrated road and drainage features into the interactive Kottayam map.
+- Added map popups and layer visibility controls.
+- Developed infrastructure listing pages.
+
+### Testing
+
+- Tested location input validation.
+- Tested dashboard dataset counts.
+- Tested road and drainage API responses.
+- Tested KWA observation retrieval and filtering.
+- Verified frontend backend connectivity.
+- Tested the interactive map and its road and drainage popups.
+- Tested road-name search.
+
+### Documentation
+
+- Updated API contract.
+- Updated task tracker.
+- Updated project changelog.
+- Committed and synchronised the completed changes with GitHub.
+
+---
+
+## [23 December 2026] – Dataset Processing and Knowledge Graph Development
+
+### Added
+
+- Downloaded and examined the Kerala road network dataset.
+- Obtained the Kottayam district boundary.
+- Extracted 1,591 road features within the Kottayam district boundary.
+- Verified the extracted road dataset.
+- Analysed road categories and ownership.
+- Collected 122 drainage features from OpenStreetMap.
+- Saved and verified drainage features in GeoJSON format.
+- Examined Kerala Water Authority data sources.
+- Inspected the KWA Internal Audit Report for Kottayam.
+- Extracted eight infrastructure and project observations from the audit report.
+- Created a structured KWA observations dataset.
+- Developed an initial Knowledge Graph using NetworkX.
+- Created nodes representing locations, projects, infrastructure types, audit observations and source documents.
+- Implemented relationships between Knowledge Graph entities.
+- Developed location-based Knowledge Graph querying.
+- Integrated road and drainage features into the infrastructure graph.
+- Verified the integrated graph.
+
+### Dataset Verification
+
+- Road features: 1,591.
+- Drainage features: 122.
+- KWA audit observations: 8.
+- Integrated Knowledge Graph nodes: 1,744.
+- Integrated Knowledge Graph relationships: 1,753.
+
+### Documentation
+
+- Updated project guide.
+- Updated task tracker.
+- Updated project changelog.
+
+---
+
+## [22 December 2026] – Database and Location Management
+
+### Added
+
+- Created the SQLite database structure.
+- Developed the database connection module.
+- Created initial database tables for users, locations, infrastructure assets, incidents and repairs.
+- Implemented database initialization.
+- Integrated SQLite with the Flask application.
+- Developed the initial Location Management API.
+- Implemented location registration.
+- Implemented retrieval of all locations.
+- Implemented retrieval of an individual location.
+- Added location deletion endpoint with temporary access restriction.
+- Tested the backend health-check endpoint and database connectivity.
+
+---
+
+## [21 December 2026] – Development Environment and Project Foundation
+
+### Added
+
+- Prepared the development environment.
+- Created a Python virtual environment.
+- Installed the required backend libraries.
+- Created the React frontend using Vite.
+- Installed frontend dependencies.
+- Created the backend directory structure.
+- Developed the initial Flask application.
+- Configured CORS for frontend-backend communication.
+- Implemented basic backend routes and health-check functionality.
+- Tested frontend and backend server startup.
+- Created the GitHub repository for version control.
+
+---
+
+## [20 December 2026] – Initial Planning
+
+### Added
+
+- Started project requirement analysis.
+- Discussed the overall UrbanMind concept and objectives.
+- Identified the major system modules and functionalities.
+- Discussed the proposed technologies and development approach.
+- Planned the initial development workflow.
+
+---
+
+## Current Project Status – 25 December 2026
+
+### Completed Foundations
+
+- Project planning and environment setup.
+- SQLite database and Flask backend foundation.
+- Kottayam road and drainage dataset processing.
+- KWA audit observation structuring.
+- Initial Knowledge Graph construction.
+- Infrastructure and dashboard APIs.
+- React dashboard and interactive map.
+- Incident Management API.
+- Incident status update functionality.
+- Repair and Maintenance API.
+
+### Pending Development
+
+- User authentication and role management.
+- Infrastructure asset management.
+- NLP-based PDF and DOCX document processing.
+- Incident and repair integration with the Knowledge Graph.
+- Historical infrastructure failure analysis.
+- Machine learning-based failure risk prediction.
+- Explainable maintenance recommendations.
+- Frontend integration of incident and repair management.
+- Complete system testing and final documentation.
+

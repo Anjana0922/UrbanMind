@@ -10,6 +10,7 @@ from routes.road_routes import road_bp
 from routes.drainage_routes import drainage_bp
 from routes.kwa_routes import kwa_bp
 from routes.incident_routes import incident_bp
+from routes.repair_routes import repair_bp
 
 app = Flask(__name__)
 CORS(app)
@@ -46,6 +47,11 @@ app.register_blueprint(
 app.register_blueprint(
     incident_bp,
     url_prefix="/api/incidents"
+)
+
+app.register_blueprint(
+    repair_bp,
+    url_prefix="/api/repairs"
 )
 
 @app.route("/", methods=["GET"])
