@@ -321,6 +321,126 @@ The following APIs have been implemented and tested successfully:
 - Verified 8 observations from the KWA Internal Audit Report.
 - Data origin: `real_document`.
 
+
+## Incident Management API
+
+The Incident Management API allows users to report and retrieve infrastructure incidents related to roads, water pipelines and drainage systems in Kottayam district.
+
+### 1. Register a New Incident
+
+**Endpoint:** `POST /api/incidents/`
+
+**Purpose:** Registers a new infrastructure incident in the UrbanMind database.
+
+**Request Body:**
+
+```json
+{
+  "infrastructure_type": "water_pipeline",
+  "incident_type": "water_leakage",
+  "description": "Water leakage reported near Vaikom town.",
+  "location_id": 1,
+  "incident_date": "2026-12-25"
+}
+```
+
+**Supported Infrastructure Types:**
+- `road`
+- `water_pipeline`
+- `drainage`
+
+**Required Fields:**
+- `infrastructure_type`
+- `incident_type`
+- `description`
+
+**Optional Fields:**
+- `location_id`
+- `incident_date`
+
+**Successful Response:** HTTP 201
+
+```json
+{
+  "message": "Incident reported successfully",
+  "incident_id": 1
+}
+```
+
+### 2. Retrieve All Incidents
+
+**Endpoint:** `GET /api/incidents/`
+
+**Purpose:** Retrieves all registered infrastructure incidents, including their associated location details.
+
+**Successful Response:** HTTP 200
+
+Returns the total number of incidents and their details.
+
+### 3. Filter Incidents by Infrastructure Type
+
+**Endpoint:** `GET /api/incidents/?infrastructure_type=road`
+
+**Purpose:** Retrieves incidents belonging to a specific infrastructure category.
+
+**Supported Filters:**
+- `road`
+- `water_pipeline`
+- `drainage`
+
+### 4. Filter Incidents by Status
+
+**Endpoint:** `GET /api/incidents/?status=pending`
+
+**Purpose:** Retrieves incidents based on their current status.
+
+**Supported Status Values:**
+- `pending`
+- `verified`
+- `in_progress`
+- `resolved`
+
+### 5. Retrieve an Individual Incident
+
+**Endpoint:** `GET /api/incidents/<incident_id>`
+
+**Example:** `GET /api/incidents/1`
+
+**Purpose:** Retrieves the details of a specific incident using its unique ID.
+
+**Successful Response:** HTTP 200
+
+Returns incident details, infrastructure type, description, date, status and associated location information.
+
+### Input Validation
+
+The API performs the following validations:
+
+1. Checks whether the infrastructure type is supported.
+2. Ensures that incident type and description are provided.
+3. Validates the location ID when supplied.
+4. Checks whether the referenced location exists.
+5. Validates the incident date using the `YYYY-MM-DD` format.
+6. Rejects invalid status and infrastructure type filters.
+
+### Error Responses
+
+| HTTP Status | Description |
+|---|---|
+| 400 | Invalid input or missing required information |
+| 404 | Location or incident not found |
+| 201 | Incident successfully registered |
+| 200 | Incident data retrieved successfully |
+
+**Database:** SQLite (`urbanmind.db`)
+
+**Backend Framework:** Flask
+
+**Testing:** Tested using PowerShell HTTP requests.
+
+**Current Limitation:** User authentication, officer verification, infrastructure asset linking and incident update operations are not yet implemented.
+
+
 ### Current Development Status
 
 Completed:

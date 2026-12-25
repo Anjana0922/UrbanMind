@@ -85,6 +85,17 @@ def init_db():
         );
     """)
 
+        # Add infrastructure_type to incidents table if it does not exist
+    columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(incidents)")
+    }
+
+    if "infrastructure_type" not in columns:
+        connection.execute(
+            "ALTER TABLE incidents ADD COLUMN infrastructure_type TEXT"
+        )
+
     connection.commit()
     connection.close()
 
