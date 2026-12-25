@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard'
 import Records from './pages/Records'
 import { recordPages } from './pages/recordPages'
 import MapView from './pages/MapView'
+import Locations from './pages/Locations'
 import './App.css'
 
 const PAGES = [
@@ -50,6 +51,8 @@ export default function App() {
           <Dashboard />
         ) : page === 'map' ? (
           <MapView />
+        ) : page === 'locations' ? (
+          <Locations />
         ) : recordPages[page] ? (
           <Records key={page} {...recordPages[page]} />
         ) : (
