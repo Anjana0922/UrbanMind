@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import BackendStatus from './components/BackendStatus'
 import Dashboard from './pages/Dashboard'
@@ -5,6 +6,7 @@ import Records from './pages/Records'
 import { recordPages } from './pages/recordPages'
 import MapView from './pages/MapView'
 import Locations from './pages/Locations'
+import Incidents from './pages/Incidents'
 import './App.css'
 
 const PAGES = [
@@ -13,6 +15,7 @@ const PAGES = [
   { id: 'water', label: 'Water pipelines' },
   { id: 'drainage', label: 'Drainage' },
   { id: 'locations', label: 'Locations' },
+  { id: 'incidents', label: 'Incidents' },
   { id: 'map', label: 'Map' },
 ]
 
@@ -38,7 +41,11 @@ export default function App() {
         <span className="brand">UrbanMind</span>
         <nav aria-label="Main">
           {PAGES.map((item) => (
-            <a key={item.id} href={`#${item.id}`} aria-current={item.id === page ? 'page' : undefined}>
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={item.id === page ? 'page' : undefined}
+            >
               {item.label}
             </a>
           ))}
@@ -53,6 +60,8 @@ export default function App() {
           <MapView />
         ) : page === 'locations' ? (
           <Locations />
+        ) : page === 'incidents' ? (
+          <Incidents />
         ) : recordPages[page] ? (
           <Records key={page} {...recordPages[page]} />
         ) : (
