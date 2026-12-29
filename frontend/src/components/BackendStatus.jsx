@@ -1,14 +1,14 @@
 import { useApi } from '../api/useApi'
 
+// Shows a warning only when the backend cannot be reached
 export default function BackendStatus() {
   const { loading, data, reload } = useApi('/api/health')
-  const online = data?.database === 'connected'
-  const label = loading ? 'Checking backend' : online ? 'Backend connected' : 'Backend offline'
-  const tone = loading ? '' : online ? 'online' : 'offline'
+
+  if (loading || data?.database === 'connected') return null
 
   return (
-    <button type="button" className={`status ${tone}`} onClick={reload} title="Check again">
-      {label}
+    <button type="button" className="status" onClick={reload}>
+      Backend is not reachable. Start it, then click here to check again.
     </button>
   )
 }
