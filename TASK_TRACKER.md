@@ -1,5 +1,3 @@
-
-
 # UrbanMind – Task Tracker
 
 **Project Title:** UrbanMind: An Intelligent Infrastructure Memory and Failure Prediction System
@@ -8,7 +6,7 @@
 
 **Technology Stack:** React, Vite, Python Flask, SQLite, NetworkX, Pandas, NumPy and Scikit-learn.
 
-**Last Updated:** 25 December 2026
+**Last Updated:** 29 December 2026
 
 ---
 
@@ -121,6 +119,9 @@
 | Validate location names | Completed |
 | Validate latitude and longitude | Completed |
 | Implement location deletion restriction until authentication | Completed |
+| Implement automatic location lookup during incident registration | Pending |
+| Implement automatic creation of new locations during incident registration | Pending |
+| Prevent unnecessary duplicate location creation | Pending |
 
 ### 5.2 Dashboard Summary API
 
@@ -180,6 +181,10 @@
 | Validate incident status values | Completed |
 | Test incident registration and retrieval | Completed |
 | Test incident status updates | Completed |
+| Accept location text during incident registration | Pending |
+| Automatically reuse an existing matching location | Pending |
+| Automatically create a location when no match exists | Pending |
+| Test automatic location handling | Pending |
 
 ### 5.7 Repair and Maintenance API
 
@@ -203,6 +208,8 @@
 
 ## 6. Frontend Development
 
+### 6.1 Existing Frontend Functionality
+
 | Task | Status |
 |---|---|
 | Set up React and Vite frontend | Completed |
@@ -220,20 +227,45 @@
 | Display drainage features on the map | Completed |
 | Implement map popups and layer controls | Completed |
 | Develop Locations page | Completed |
-| Implement incident management frontend | Pending |
-| Implement repair management frontend | Pending |
+| Implement incident management frontend | Completed |
+| Implement incident registration form | Completed |
+| Implement incident listing and filters | Completed |
+| Test frontend incident registration | Completed |
+| Test incident filtering and form validation | Completed |
+| Integrate repair management frontend | Pending |
 | Display Knowledge Graph information | Pending |
 | Display failure risk predictions | Pending |
 | Display maintenance recommendations | Pending |
 
+### 6.2 Frontend Improvements and Refinements
+
+| Task | Status |
+|---|---|
+| Review and improve overall frontend UI/UX | Pending |
+| Improve navigation and page layout consistency | Pending |
+| Improve typography, spacing and colour consistency | Pending |
+| Improve dashboard visual presentation | Pending |
+| Improve infrastructure tables, forms and filters | Pending |
+| Remove unnecessary developer-facing indicators | Pending |
+| Improve infrastructure descriptions and labels | Pending |
+| Replace incident location dropdown with a text input | Pending |
+| Integrate the updated automatic location handling workflow | Pending |
+| Remove separate Locations page from main navigation after new workflow testing | Pending |
+| Improve loading, empty and error states | Pending |
+| Perform frontend-wide functional and visual testing | Pending |
+
+**Frontend development responsibility:** Claude handles frontend implementation and UI/UX improvements. Existing functionality and backend API integrations must be preserved.
+
 ## 7. NLP and Document Processing
+
+Document processing is intended for internal data collection and preparation, rather than a regular user-facing workflow.
 
 | Task | Status |
 |---|---|
 | Identify suitable document processing approach | Pending |
-| Implement PDF document upload | Pending |
-| Implement DOCX document upload | Pending |
-| Extract text from uploaded documents | Pending |
+| Implement PDF document processing | Pending |
+| Implement DOCX document processing | Pending |
+| Extract text from documents | Pending |
 | Identify infrastructure incident information using NLP | Pending |
 | Extract location, date and incident type | Pending |
 | Extract repair and maintenance information | Pending |
@@ -282,7 +314,10 @@
 | Test repair registration and retrieval | Completed |
 | Test frontend dashboard integration | Completed |
 | Test interactive map | Completed |
+| Test frontend incident registration and listing | Completed |
+| Test incident filters and validation | Completed |
 | Test complete incident-to-repair workflow | Pending |
+| Test automatic location lookup and creation | Pending |
 | Test NLP and document processing | Pending |
 | Test Knowledge Graph integration | Pending |
 | Test machine learning workflow | Pending |
@@ -298,14 +333,16 @@
 | Maintain project changelog | Completed |
 | Create GitHub repository | Completed |
 | Commit initial backend and project changes | Completed |
-| Commit incident and repair management updates | Pending |
+| Commit incident and repair management backend updates | Completed |
+| Commit and push Incident Management frontend | Completed |
 | Maintain meaningful Git commits | Ongoing |
+| Update project guide with current implementation and responsibilities | Pending |
+| Update API contract after agreed API changes | Pending |
+| Maintain changelog for subsequent development | Ongoing |
 | Prepare final technical documentation | Pending |
 | Prepare project report | Pending |
 
----
-
-## 12. Current Development Summary – 25 December 2026
+## 12. Current Development Summary – 29 December 2026
 
 ### Completed Work
 
@@ -315,14 +352,21 @@
 - Extraction and structuring of KWA audit observations.
 - Initial Knowledge Graph construction and verification.
 - Location, dashboard, road, drainage and KWA APIs.
-- React dashboard, infrastructure pages and interactive map.
 - Incident registration, retrieval, filtering and status update APIs.
 - Repair registration and retrieval APIs.
-- Initial API testing using PowerShell.
+- React dashboard and infrastructure pages.
+- Interactive Kottayam map with road and drainage features.
+- Frontend incident registration, listing, filtering and validation.
+- Testing of frontend and backend incident registration.
+- Initial frontend and backend changes committed and pushed to GitHub.
 
 ### Current Development Focus
 
-The project is moving from infrastructure inventory and basic data management towards maintaining an incident and repair history.
+1. Improve the incident registration workflow so users can enter locations directly rather than selecting from a separate location dropdown.
+2. Implement backend location matching and automatic creation of new locations.
+3. Continue frontend UI/UX improvements while preserving existing functionality.
+4. Expand incident and repair management.
+5. Continue Knowledge Graph integration and historical data preparation.
 
 ### Major Remaining Work
 
@@ -331,8 +375,8 @@ The project is moving from infrastructure inventory and basic data management to
 3. Historical failure analysis.
 4. Machine learning-based failure risk prediction.
 5. Explainable maintenance recommendations.
-6. Frontend integration of incident and repair management.
-7. Complete system testing and documentation.
+6. Repair management frontend.
+7. Frontend integration of Knowledge Graph and risk results.
+8. Complete system testing and documentation.
 
-**Important:** The existing inventory records and test incident/repair records are not sufficient to claim that failure prediction has been implemented or validated.
-
+**Important:** Existing infrastructure inventory records and test incident/repair records are not sufficient to claim that failure prediction has been implemented or validated.

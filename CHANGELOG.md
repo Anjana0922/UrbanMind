@@ -1,10 +1,48 @@
-
-
 # UrbanMind – Changelog
 
 All notable development changes to the UrbanMind project are recorded in this file.
 
 The format follows a date-based development history.
+
+---
+
+## [26 December 2026] – Incident Management Frontend
+
+### Added
+
+- Created the frontend API module for incident management.
+- Developed the Incident Management page.
+- Integrated the incident registration form with the Flask backend.
+- Added infrastructure type selection for road, water pipeline and drainage incidents.
+- Integrated the existing location list into the incident registration form.
+- Added incident date and description fields.
+- Implemented incident listing with infrastructure type and status information.
+- Added filtering by infrastructure type.
+- Added filtering by incident status.
+- Implemented incident list refresh functionality.
+- Integrated the Incident Management page into the main application navigation.
+
+### Validation and User Interaction
+
+- Implemented required-field validation.
+- Added form submission handling and saving indicators.
+- Added success and error messages.
+- Implemented incident list refresh after successful registration.
+
+### Testing
+
+- Tested the Incident Management page.
+- Verified that existing incident records were displayed correctly.
+- Tested incident registration through the frontend.
+- Verified successful storage of a new test road damage incident.
+- Tested infrastructure and status filters.
+- Verified required-field validation.
+- Confirmed that newly registered incidents appeared in the incident list.
+
+### Documentation and Version Control
+
+- Committed frontend changes using the commit message `Add Incident Management frontend`.
+- Pushed the completed changes to the GitHub repository.
 
 ---
 
@@ -192,7 +230,7 @@ The format follows a date-based development history.
 
 ---
 
-## Current Project Status – 25 December 2026
+## Current Project Status – 29 December 2026
 
 ### Completed Foundations
 
@@ -203,19 +241,21 @@ The format follows a date-based development history.
 - Initial Knowledge Graph construction.
 - Infrastructure and dashboard APIs.
 - React dashboard and interactive map.
-- Incident Management API.
-- Incident status update functionality.
+- Incident Management API and frontend.
+- Incident registration, retrieval, filtering and status update functionality.
 - Repair and Maintenance API.
+- Initial frontend-backend integration and testing.
 
 ### Pending Development
 
 - User authentication and role management.
 - Infrastructure asset management.
+- Automatic location lookup and creation during incident registration.
+- Frontend UI/UX improvements.
+- Repair management frontend.
 - NLP-based PDF and DOCX document processing.
 - Incident and repair integration with the Knowledge Graph.
 - Historical infrastructure failure analysis.
 - Machine learning-based failure risk prediction.
 - Explainable maintenance recommendations.
-- Frontend integration of incident and repair management.
 - Complete system testing and final documentation.
-

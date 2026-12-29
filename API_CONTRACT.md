@@ -202,6 +202,8 @@ The Incident Management API allows users to register and retrieve infrastructure
 
 ### 4.1 Register a New Incident
 
+Keep the existing request format using location_id. It accurately describes the current backend.
+
 - Method: `POST`
 - Endpoint: `/api/incidents/`
 - Status: Implemented and tested.
@@ -365,6 +367,23 @@ The Incident Management API performs the following validations:
 - Infrastructure asset linking is pending.
 - Incident status updates are implemented.
 - Incident status is not automatically changed when a repair is recorded.
+
+4.9 Planned Location Input Improvement (Not Yet Implemented)
+The current Incident Management API accepts an optional location_id to associate an incident with an existing location.
+
+A future improvement is planned to allow users to enter a location name directly when reporting an incident.
+
+The planned behaviour is:
+- Accept a location name as text in the incident request.
+- Check whether the entered location already exists.
+- Reuse the existing location ID when a matching location is found.
+- Create a new location when no matching location exists.
+- Associate the incident with the resolved location ID.
+- Avoid creating duplicate location records when the same location is entered with different letter casing or unnecessary spaces.
+- Preserve backward compatibility with the existing location_id input.
+Status: Planned – backend implementation and testing pending.
+
+This is important because Claude must not assume that the new input format already works.
 
 ## 5. Repair and Maintenance API
 
@@ -636,6 +655,8 @@ The following APIs have been implemented and tested:
 - Initial Knowledge Graph construction.
 - React frontend dashboard and infrastructure pages.
 - Interactive map displaying road and drainage features.
+- React Incident Management page with incident registration and listing.
+- Frontend incident filtering, refresh and form validation.
 
 ### 9.3 Pending Development
 
@@ -646,7 +667,9 @@ The following APIs have been implemented and tested:
 - Historical incident and repair analysis.
 - Failure risk prediction.
 - Explainable maintenance recommendations.
-- Frontend integration and testing of incident and repair management.
+- Backend support for automatic location matching and creation during incident registration.
+- Frontend repair and maintenance management.
+- Further frontend UI/UX improvements and integration testing.
 - Further end-to-end system testing.
 
 ## 10. Important Data Limitations
