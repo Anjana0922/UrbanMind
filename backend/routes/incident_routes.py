@@ -30,8 +30,19 @@ def add_incident():
     infrastructure_type = data.get("infrastructure_type")
     incident_type = data.get("incident_type")
     description = data.get("description")
-    location_id = data.get("location_id")
     incident_date = data.get("incident_date")
+
+    # Check location input
+    has_location_id = "location_id" in data
+    has_location_name = "location_name" in data
+
+    if has_location_id and has_location_name:
+        return jsonify({
+            "error": "Provide either location_id or location_name, not both"
+        }), 400
+
+    location_id = data.get("location_id")
+    location_name = data.get("location_name")
 
     if not isinstance(infrastructure_type, str) or infrastructure_type not in VALID_INFRASTRUCTURE_TYPES:
         return jsonify({"error": "Invalid infrastructure type"}), 400
@@ -46,6 +57,15 @@ def add_incident():
         if type(location_id) is not int or location_id <= 0:
             return jsonify({"error": "Invalid location ID"}), 400
 
+    if has_location_name:
+        if not isinstance(location_name, str):
+            return jsonify({"error": "Location name must be a string"}), 400
+
+        location_name = location_name.strip()
+
+        if not location_name:
+            return jsonify({"error": "Location name cannot be empty"}), 400
+
     if incident_date is not None:
         if not isinstance(incident_date, str):
             return jsonify({"error": "Invalid date. Use YYYY-MM-DD"}), 400
@@ -58,6 +78,9 @@ def add_incident():
     connection = get_db_connection()
 
     try:
+        # Keep location resolution and incident registration together
+        connection.execute("BEGIN")
+
         if location_id is not None:
             location = connection.execute(
                 "SELECT id FROM locations WHERE id = ?",
@@ -66,6 +89,43 @@ def add_incident():
 
             if location is None:
                 return jsonify({"error": "Location not found"}), 404
+
+        elif has_location_name:
+            # Match existing location names ignoring case and surrounding spaces
+            locations = connection.execute(
+                "SELECT id, area_name FROM locations ORDER BY id ASC"
+            ).fetchall()
+
+            normalized_name = location_name.casefold()
+
+            matching_location = next(
+                (
+                    location for location in locations
+                    if isinstance(location["area_name"], str)
+                    and location["area_name"].strip().casefold() == normalized_name
+                ),
+                None
+            )
+
+            if matching_location is not None:
+                location_id = matching_location["id"]
+                location_created = False
+            else:
+                cursor = connection.execute(
+                    """
+                    INSERT INTO locations (area_name)
+                    VALUES (?)
+                    """,
+                    (location_name,)
+                )
+
+                location_id = cursor.lastrowid
+                location_created = True
+        else:
+            location_created = False
+
+        if location_id is not None and not has_location_name:
+            location_created = False
 
         cursor = connection.execute(
             """
@@ -87,12 +147,19 @@ def add_incident():
             )
         )
 
+        incident_id = cursor.lastrowid
         connection.commit()
 
         return jsonify({
             "message": "Incident reported successfully",
-            "incident_id": cursor.lastrowid
+            "incident_id": incident_id,
+            "location_id": location_id,
+            "location_created": location_created
         }), 201
+
+    except Exception:
+        connection.rollback()
+        raise
 
     finally:
         connection.close()

@@ -1,5 +1,3 @@
-
-
 # UrbanMind API Contract
 
 ## 1. Purpose
@@ -48,21 +46,24 @@ The following endpoints have been implemented.
 }
 ```
 
-Required field:
+**Required field:**
+
 - `area_name`
 
-Optional fields:
+**Optional fields:**
+
 - `address`
 - `latitude`
 - `longitude`
 
-Validation:
+**Validation:**
+
 - Area name must be a non-empty string.
 - Latitude must be between -90 and 90.
 - Longitude must be between -180 and 180.
 - Coordinates must be numeric when provided.
 
-Successful response (HTTP 201):
+**Successful response (HTTP 201):**
 
 ```json
 {
@@ -97,7 +98,7 @@ If the location does not exist, HTTP 404 is returned.
 - Endpoint: `/api/locations/<location_id>`
 - Status: Temporarily disabled.
 
-Response (HTTP 403):
+**Response (HTTP 403):**
 
 ```json
 {
@@ -116,7 +117,7 @@ Deletion will be enabled only after authentication and appropriate role-based ac
 
 The API retrieves counts from the available datasets.
 
-Current dataset counts:
+**Current dataset counts:**
 
 - Roads: 1,591
 - Drainage features: 122
@@ -131,7 +132,7 @@ These numbers represent collected source records, not confirmed infrastructure f
 - Purpose: Retrieve Kottayam road features for map display.
 - Status: Implemented and tested.
 
-Supported query parameters:
+**Supported query parameters:**
 
 - `block_id`: Filter by block.
 - `category`: Filter by road category.
@@ -153,7 +154,7 @@ Verified MDR category filter: 129 matching records.
 - Purpose: Retrieve drainage features for map display.
 - Status: Implemented and tested.
 
-Supported query parameters:
+**Supported query parameters:**
 
 - `limit`: Maximum number of records.
 - `offset`: Number of records to skip.
@@ -202,15 +203,27 @@ The Incident Management API allows users to register and retrieve infrastructure
 
 ### 4.1 Register a New Incident
 
-Keep the existing request format using location_id. It accurately describes the current backend.
-
 - Method: `POST`
 - Endpoint: `/api/incidents/`
 - Status: Implemented and tested.
 
-**Purpose:** Registers a new infrastructure incident in the UrbanMind database.
+**Purpose:**
 
-**Request Body:**
+Registers a new infrastructure incident in the UrbanMind database.
+
+**Request Body – Using Location Name:**
+
+```json
+{
+  "infrastructure_type": "water_pipeline",
+  "incident_type": "water_leakage",
+  "description": "Water leakage reported near Vaikom town.",
+  "location_name": "Vaikom",
+  "incident_date": "2026-12-29"
+}
+```
+
+**Request Body – Using Existing Location ID:**
 
 ```json
 {
@@ -218,7 +231,7 @@ Keep the existing request format using location_id. It accurately describes the 
   "incident_type": "water_leakage",
   "description": "Water leakage reported near Vaikom town.",
   "location_id": 1,
-  "incident_date": "2026-12-25"
+  "incident_date": "2026-12-29"
 }
 ```
 
@@ -237,14 +250,70 @@ Keep the existing request format using location_id. It accurately describes the 
 **Optional Fields:**
 
 - `location_id`
+- `location_name`
 - `incident_date`
 
-**Successful Response:** HTTP 201
+**Location Input Rules:**
+
+1. Users can provide either `location_id` or `location_name`.
+2. Both fields must not be provided in the same request.
+3. When `location_id` is supplied, the API checks whether the location exists.
+4. When `location_name` is supplied, the API trims leading and trailing whitespace.
+5. Existing location names are matched without case sensitivity.
+6. If multiple existing locations match, the lowest location ID is reused.
+7. If no matching location exists, a new location is automatically created.
+8. The resolved location ID is associated with the incident.
+9. Empty or whitespace-only location names are rejected.
+10. If neither location field is supplied, the incident can be registered without an associated location.
+
+The location resolution and incident registration are handled within the same database transaction. If an error occurs during registration, the transaction is rolled back.
+
+**Successful Response – HTTP 201:**
 
 ```json
 {
   "message": "Incident reported successfully",
-  "incident_id": 1
+  "incident_id": 7,
+  "location_id": 5,
+  "location_created": true
+}
+```
+
+Response fields:
+
+- `message`: Confirmation of successful registration.
+- `incident_id`: ID of the newly registered incident.
+- `location_id`: Resolved location ID, or null if no location was provided.
+- `location_created`: Boolean indicating whether a new location was created.
+
+**Example – Existing Location Reused:**
+
+```json
+{
+  "message": "Incident reported successfully",
+  "incident_id": 9,
+  "location_id": 5,
+  "location_created": false
+}
+```
+
+**Example – Both Location Fields Provided:**
+
+HTTP 400:
+
+```json
+{
+  "error": "Provide either location_id or location_name, not both"
+}
+```
+
+**Example – Empty Location Name:**
+
+HTTP 400:
+
+```json
+{
+  "error": "Location name cannot be empty"
 }
 ```
 
@@ -254,7 +323,9 @@ Keep the existing request format using location_id. It accurately describes the 
 - Endpoint: `/api/incidents/`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves all registered infrastructure incidents, including their associated location details.
+**Purpose:**
+
+Retrieves all registered infrastructure incidents, including their associated location details.
 
 Successful response: HTTP 200.
 
@@ -266,7 +337,9 @@ Returns the total number of incidents and their details.
 - Endpoint: `/api/incidents/?infrastructure_type=road`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves incidents belonging to a specific infrastructure category.
+**Purpose:**
+
+Retrieves incidents belonging to a specific infrastructure category.
 
 Supported filters:
 
@@ -280,7 +353,9 @@ Supported filters:
 - Endpoint: `/api/incidents/?status=pending`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves incidents based on their current status.
+**Purpose:**
+
+Retrieves incidents based on their current status.
 
 Supported status values:
 
@@ -296,7 +371,9 @@ Supported status values:
 - Example: `GET /api/incidents/1`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves the details of a specific incident using its unique ID.
+**Purpose:**
+
+Retrieves the details of a specific incident using its unique ID.
 
 Returns incident details, infrastructure type, description, date, status and associated location information.
 
@@ -306,7 +383,9 @@ Returns incident details, infrastructure type, description, date, status and ass
 - Endpoint: `/api/incidents/<incident_id>/status`
 - Status: Implemented and tested.
 
-**Purpose:** Updates the current status of an existing infrastructure incident.
+**Purpose:**
+
+Updates the current status of an existing infrastructure incident.
 
 **Request Body:**
 
@@ -323,7 +402,7 @@ Supported status values:
 - `in_progress`
 - `resolved`
 
-Validation:
+**Validation:**
 
 - Checks whether the incident exists.
 - Validates the supplied status.
@@ -341,12 +420,14 @@ The Incident Management API performs the following validations:
 2. Ensures that incident type and description are provided.
 3. Validates the location ID when supplied.
 4. Checks whether the referenced location exists.
-5. Validates the incident date using the `YYYY-MM-DD` format.
-6. Rejects invalid status and infrastructure type filters.
-7. Checks whether the incident exists before updating its status.
-8. Rejects unsupported incident status values.
+5. Validates the location name when supplied.
+6. Rejects requests containing both `location_id` and `location_name`.
+7. Validates the incident date using the `YYYY-MM-DD` format.
+8. Rejects invalid status and infrastructure type filters.
+9. Checks whether the incident exists before updating its status.
+10. Rejects unsupported incident status values.
 
-### 4.8 Incident Error Responses
+### 4.8 Incident HTTP Response Codes
 
 | HTTP Status | Description |
 |---|---|
@@ -359,7 +440,7 @@ The Incident Management API performs the following validations:
 
 **Backend Framework:** Flask
 
-**Testing:** Tested using PowerShell HTTP requests.
+**Testing:** Tested using Postman, including location matching, automatic location creation, duplicate prevention, invalid input handling and existing location ID compatibility.
 
 **Current Limitations:**
 
@@ -367,23 +448,6 @@ The Incident Management API performs the following validations:
 - Infrastructure asset linking is pending.
 - Incident status updates are implemented.
 - Incident status is not automatically changed when a repair is recorded.
-
-4.9 Planned Location Input Improvement (Not Yet Implemented)
-The current Incident Management API accepts an optional location_id to associate an incident with an existing location.
-
-A future improvement is planned to allow users to enter a location name directly when reporting an incident.
-
-The planned behaviour is:
-- Accept a location name as text in the incident request.
-- Check whether the entered location already exists.
-- Reuse the existing location ID when a matching location is found.
-- Create a new location when no matching location exists.
-- Associate the incident with the resolved location ID.
-- Avoid creating duplicate location records when the same location is entered with different letter casing or unnecessary spaces.
-- Preserve backward compatibility with the existing location_id input.
-Status: Planned – backend implementation and testing pending.
-
-This is important because Claude must not assume that the new input format already works.
 
 ## 5. Repair and Maintenance API
 
@@ -397,7 +461,9 @@ It allows repair information to be stored and retrieved along with the correspon
 - Endpoint: `/api/repairs/`
 - Status: Implemented and tested.
 
-**Purpose:** Records repair details for an existing incident.
+**Purpose:**
+
+Records repair details for an existing incident.
 
 **Request Body:**
 
@@ -420,7 +486,7 @@ It allows repair information to be stored and retrieved along with the correspon
 - `repair_date`
 - `maintenance_cost`
 
-**Successful Response:** HTTP 201
+**Successful Response:** HTTP 201.
 
 Returns a success message, repair ID and associated incident ID.
 
@@ -430,7 +496,9 @@ Returns a success message, repair ID and associated incident ID.
 - Endpoint: `/api/repairs/`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves all recorded repair activities along with their associated incident details.
+**Purpose:**
+
+Retrieves all recorded repair activities along with their associated incident details.
 
 The response includes:
 
@@ -449,7 +517,9 @@ The response includes:
 - Endpoint: `/api/repairs/?incident_id=1`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves repair records associated with a particular incident.
+**Purpose:**
+
+Retrieves repair records associated with a particular incident.
 
 The API validates the supplied incident ID and returns the matching repair records.
 
@@ -460,7 +530,9 @@ The API validates the supplied incident ID and returns the matching repair recor
 - Example: `GET /api/repairs/1`
 - Status: Implemented and tested.
 
-**Purpose:** Retrieves a specific repair record along with its associated incident details.
+**Purpose:**
+
+Retrieves a specific repair record along with its associated incident details.
 
 ### 5.5 Repair Input Validation
 
@@ -486,7 +558,7 @@ The Repair Management API performs the following validations:
 
 **Backend Framework:** Flask
 
-**Testing:** Tested using PowerShell HTTP requests.
+**Testing:** Tested using API requests.
 
 **Current Limitations:**
 
@@ -551,6 +623,8 @@ The following modules are planned for future implementation.
 - Use the agreed endpoint names and response structures.
 - Display appropriate source attribution for external datasets.
 - Do not assume planned endpoints are available until implemented and tested.
+- Use `location_name` for the new incident location text-input workflow.
+- Do not send both `location_name` and `location_id` in the same incident registration request.
 
 ## 8. Backend Integration Rules
 
@@ -564,6 +638,7 @@ The following modules are planned for future implementation.
 - Return simplified geographical data where appropriate to reduce frontend loading time.
 - Preserve source information and data origin for collected records.
 - Verify database relationships before inserting associated records.
+- Use database transactions when multiple related records must be inserted together.
 
 ## 9. Current Development Status
 
@@ -628,7 +703,10 @@ The following APIs have been implemented and tested:
 - `GET /api/incidents/<incident_id>` – Retrieve an individual incident.
 - `PUT /api/incidents/<incident_id>/status` – Update incident status.
 - Supports roads, water pipelines and drainage.
+- Supports automatic location matching and creation through `location_name`.
+- Maintains backward compatibility with `location_id`.
 - Includes input validation and database record checks.
+- Tested using Postman.
 
 **8. Repair and Maintenance Management**
 
@@ -649,6 +727,7 @@ The following APIs have been implemented and tested:
 - Drainage Infrastructure API.
 - KWA Observations API.
 - Incident Management API.
+- Automatic location matching and creation during incident registration.
 - Incident status update functionality.
 - Repair and Maintenance API.
 - Initial geographical datasets for Kottayam.
@@ -667,7 +746,6 @@ The following APIs have been implemented and tested:
 - Historical incident and repair analysis.
 - Failure risk prediction.
 - Explainable maintenance recommendations.
-- Backend support for automatic location matching and creation during incident registration.
 - Frontend repair and maintenance management.
 - Further frontend UI/UX improvements and integration testing.
 - Further end-to-end system testing.
