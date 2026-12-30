@@ -4,7 +4,6 @@ import Dashboard from './pages/Dashboard'
 import Records from './pages/Records'
 import { recordPages } from './pages/recordPages'
 import MapView from './pages/MapView'
-import Locations from './pages/Locations'
 import Incidents from './pages/Incidents'
 import Repairs from './pages/Repairs'
 import './App.css'
@@ -22,7 +21,6 @@ const GROUPS = [
   { title: 'Management', pages: [
     { id: 'incidents', icon: 'M12 3l10 18H2zM12 10v5M12 18v.5', label: 'Incidents' },
     { id: 'repairs', icon: 'M14 6a4 4 0 005 5l-9 9a2.8 2.8 0 01-4-4l9-9zM14 6a4 4 0 015-3l-3 3 2 2 3-3a4 4 0 01-2 5', label: 'Repairs & Maintenance' },
-    { id: 'locations', icon: 'M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12zM12 7a2 2 0 100 4 2 2 0 000-4z', label: 'Locations' },
   ] },
 ]
 
@@ -42,12 +40,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const current = PAGES.find((item) => item.id === page)
-
   return (
     <div className="layout">
       <aside className="sidebar">
-        <span className="brand">UrbanMind</span>
+        <span className="brand">UrbanMind<small>Kottayam infrastructure memory</small></span>
         <nav aria-label="Main">
           {GROUPS.map((group) => [
             <p key={group.title} className="nav-title">{group.title}</p>,
@@ -67,19 +63,12 @@ export default function App() {
           <Dashboard />
         ) : page === 'map' ? (
           <MapView />
-        ) : page === 'locations' ? (
-          <Locations />
         ) : page === 'incidents' ? (
           <Incidents />
         ) : page === 'repairs' ? (
           <Repairs />
-        ) : recordPages[page] ? (
-          <Records key={page} {...recordPages[page]} />
         ) : (
-          <>
-            <h1>{current.label}</h1>
-            <p className="lead">This page has not been built yet.</p>
-          </>
+          <Records key={page} {...recordPages[page]} />
         )}
       </main>
     </div>

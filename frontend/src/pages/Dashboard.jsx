@@ -13,24 +13,33 @@ export default function Dashboard() {
   const drainage = summary.data?.infrastructure?.drainage_features
   const total = typeof roads === 'number' && typeof drainage === 'number' ? roads + drainage : null
   const incidents = incidentList.data?.incidents
+  const repairs = repairList.data?.repairs
   const requests = [summary, incidentList, repairList]
   const failed = requests.filter((request) => request.error)
 
-  const cards = [
-    { name: 'Infrastructure records', value: total, note: 'Roads and drainage', link: 'map' },
-    { name: 'Road records', value: roads, note: 'Inventory, not damage reports', link: 'roads', tone: 'roads' },
-    { name: 'Drainage features', value: drainage, note: 'Mapped, not verified failures', link: 'drainage', tone: 'drainage' },
-    { name: 'KWA audit observations', value: summary.data?.observations?.kwa, note: 'Not all are leaks or repairs', link: 'water', tone: 'water' },
-    { name: 'Reported incidents', value: incidentList.data?.total, note: 'May include test entries', link: 'incidents' },
-    { name: 'Recorded repairs', value: repairList.data?.total, note: 'May include test entries', link: 'repairs' },
+  const figures = [
+    ['Road records', roads, 'roads'],
+    ['Drainage features', drainage, 'drainage'],
+    ['KWA audit observations', summary.data?.observations?.kwa, 'water'],
+    ['Reported incidents', incidentList.data?.total, 'incidents'],
+    ['Recorded repairs', repairList.data?.total, 'repairs'],
   ]
+
+  function repairSummary(id) {
+    if (!repairs) return 'Not available'
+    const linked = repairs.filter((repair) => repair.incident_id === id)
+    if (linked.length === 0) return 'None recorded'
+    const cost = linked.reduce((sum, repair) => sum + (repair.maintenance_cost || 0), 0)
+    const count = `${linked.length} ${linked.length === 1 ? 'repair' : 'repairs'}`
+    return cost ? `${count}, ₹${format(cost)}` : count
+  }
 
   return (
     <>
-      <h1>Infrastructure memory for Kottayam</h1>
+      <h1>Infrastructure memory register</h1>
       <p className="lead">
-        UrbanMind connects infrastructure records, reported incidents and maintenance work,
-        to support historical analysis and future failure-risk assessment.
+        Kottayam district. Infrastructure records, reported incidents and repair work, kept
+        together for historical analysis and future failure-risk assessment.
       </p>
 
       {requests.some((request) => request.loading) && <p role="status">Loading…</p>}
@@ -41,57 +50,76 @@ export default function Dashboard() {
         </div>
       )}
 
-      <ul className="records">
-        {cards.map((card) => (
-          <li key={card.name} className={card.tone}>
-            <h2><a href={`#${card.link}`}>{card.name}</a></h2>
-            <p className="count"><strong>{format(card.value)}</strong></p>
-            <p className="note">{card.note}</p>
+      <ul className="ledger">
+        {figures.map(([label, value, link]) => (
+          <li key={link}>
+            <strong>{format(value)}</strong>
+            <a href={`#${link}`}>{label}</a>
           </li>
         ))}
       </ul>
 
-      <div className="panels">
+      <div className="columns">
         <section>
-          <h2>Incident status</h2>
-          {incidents ? (
-            <ul className="rows">
-              {Object.entries(STATUSES).map(([key, label]) => (
-                <li key={key}>
-                  <span className={`badge ${key}`}>{label}</span>
-                  <strong>{incidents.filter((item) => item.status === key).length}</strong>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="note">Not available.</p>}
-        </section>
-
-        <section>
-          <h2>Infrastructure distribution</h2>
-          {total ? (
-            [['Roads', roads], ['Drainage', drainage]].map(([label, value]) => (
-              <label key={label}>
-                {label}: {format(value)} ({((value / total) * 100).toFixed(1)}%)
-                <progress value={value} max={total} />
-              </label>
-            ))
-          ) : <p className="note">Not available.</p>}
-          <p className="note"><a href="#map">Open the Kottayam map →</a></p>
-        </section>
-
-        <section>
-          <h2>Recent incidents</h2>
+          <h2>Incident and repair history</h2>
           {!incidents && <p className="note">Not available.</p>}
           {incidents?.length === 0 && <p className="note">No incidents reported yet.</p>}
-          <ul className="rows">
-            {incidents?.slice(0, 5).map((item) => (
-              <li key={item.id}>
-                <span>{item.incident_type}{item.area_name ? `, ${item.area_name}` : ''}</span>
-                <span className={`badge ${item.status}`}>{STATUSES[item.status]}</span>
-              </li>
-            ))}
-          </ul>
+          {incidents?.length > 0 && (
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Incident</th><th>Location</th><th>Date</th><th>Status</th><th>Repair work</th></tr>
+                </thead>
+                <tbody>
+                  {incidents.slice(0, 8).map((item) => (
+                    <tr key={item.id}>
+                      <td>#{item.id} {item.incident_type}</td>
+                      <td>{item.area_name || '—'}</td>
+                      <td>{item.incident_date || '—'}</td>
+                      <td><span className={`badge ${item.status}`}>{STATUSES[item.status]}</span></td>
+                      <td>{repairSummary(item.id)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="note">
+            Showing up to 8 latest reports, which may include test entries.
+            {' '}<a href="#incidents">Report an incident</a> or <a href="#repairs">record a repair</a>.
+          </p>
         </section>
+
+        <div>
+          <section>
+            <h2>Incident status</h2>
+            {incidents ? (
+              <ul className="rows">
+                {Object.entries(STATUSES).map(([key, label]) => (
+                  <li key={key}>
+                    <span className={`badge ${key}`}>{label}</span>
+                    <strong>{incidents.filter((item) => item.status === key).length}</strong>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="note">Not available.</p>}
+          </section>
+
+          <section>
+            <h2>Mapped infrastructure</h2>
+            {total ? (
+              [['Roads', roads], ['Drainage', drainage]].map(([label, value]) => (
+                <label key={label}>
+                  {label}: {format(value)} ({((value / total) * 100).toFixed(1)}%)
+                  <progress value={value} max={total} />
+                </label>
+              ))
+            ) : <p className="note">Not available.</p>}
+            <p className="note">
+              Inventory records, not verified failures. <a href="#map">Open the map</a>
+            </p>
+          </section>
+        </div>
       </div>
     </>
   )

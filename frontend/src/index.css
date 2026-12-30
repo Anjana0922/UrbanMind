@@ -1,15 +1,17 @@
 :root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --line: #334155;
-  --accent: #818cf8;
-  --accent-strong: #4f46e5;
-  --accent-soft: #312e81;
-  --bad: #fca5a5;
-  color-scheme: dark;
-  font: 16px/1.5 system-ui, 'Segoe UI', sans-serif;
+  --bg: #eef1f0;
+  --surface: #fbfcfc;
+  --text: #16262e;
+  --muted: #586a72;
+  --line: #c5d0d1;
+  --rail: #102a38;
+  --rail-text: #d3e1e4;
+  --accent: #0c6e70;
+  --accent-strong: #0c6e70;
+  --accent-soft: #dcebea;
+  --bad: #a12f2f;
+  color-scheme: light;
+  font: 16px/1.5 Bahnschrift, 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
 }
@@ -17,25 +19,25 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, p { margin: 0; }
-h1 { font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.01em; }
-h2 { font-size: 1.05rem; }
+h1 { font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+h2 { font-size: 1.05rem; font-weight: 600; }
 a { color: inherit; }
+table { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-input, select, textarea, button { font: inherit; border-radius: 8px; }
+input, select, textarea, button { font: inherit; border-radius: 2px; }
 input:not([type='checkbox']), select, textarea {
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  padding: 7px 10px;
+  border: 1px solid #9fb0b3;
+  background: #fff;
   color: var(--text);
 }
 button {
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 7px 16px;
   border: 1px solid var(--accent-strong);
   background: var(--accent-strong);
   color: #fff;
-  transition: filter 0.15s;
 }
-button:hover:not(:disabled) { filter: brightness(1.15); }
+button:hover:not(:disabled) { filter: brightness(1.12); }
 button:disabled { opacity: 0.5; cursor: default; }
