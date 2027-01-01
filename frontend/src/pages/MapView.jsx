@@ -108,7 +108,6 @@ export default function MapView() {
   return (
     <>
       <h1>Map of Kottayam</h1>
-      <p className="lead" role="status">{message}</p>
       {failed && <button type="button" onClick={retry}>Try again</button>}
       <div style={{ display: 'flex', gap: 20, margin: '8px 0' }}>
         <label style={{ color: ROAD_STYLE.color }}>

@@ -48,7 +48,6 @@ export default function Repairs() {
   return (
     <>
       <h1>Repairs &amp; Maintenance</h1>
-      <p className="lead">Record maintenance work against reported incidents.</p>
 
       <section>
         <h2>Record a repair</h2>

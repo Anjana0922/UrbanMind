@@ -23,8 +23,7 @@ export default function Records({ title, note, load, filter, columns }) {
   return (
     <>
       <h1>{title}</h1>
-      <p className="lead">{note}</p>
-
+            {note && <p className="note">{note}</p>}
       {loading && <p role="status">Loading records…</p>}
 
       {error && (

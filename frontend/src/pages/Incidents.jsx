@@ -60,8 +60,7 @@ export default function Incidents() {
   return (
     <>
       <h1>Incidents</h1>
-      <p className="lead">Register and monitor reported infrastructure incidents.</p>
-
+        
       <section>
         <h2>Report a new incident</h2>
         <form className="toolbar" onSubmit={save}>
